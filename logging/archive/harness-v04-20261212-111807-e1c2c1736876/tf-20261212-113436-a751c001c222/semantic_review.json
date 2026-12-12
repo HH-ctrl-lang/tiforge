@@ -1,0 +1,46 @@
+{
+  "packet_sha256": "0e59fd063ad62469ea00b7b67d9fdda453981940a93cbbe5aeda2337d41b3aae",
+  "reviewer": "deepseek-v4.1-flash-1017",
+  "judgments": [
+    {
+      "candidate_id": "C01",
+      "criterion": "reasoning",
+      "status": "needs_review",
+      "reason": "候选明确将 Nb/Ta/Zr/O 的元素作用、β 相保留与低模量目标标为初步假设，未获得计算或实验验证；成分元素、禁用元素与总和 100 的约束与来源一致，但低模量、β 相稳定性等关键结论仅为假设，按判据为待复核。",
+      "claim_field": "design_rationale",
+      "claim_quote": "以上元素作用均为初步假设，尚未在本次流程中得到计算或实验验证。",
+      "source": "composition",
+      "evidence_quote": "Ti:54.8,Nb:35,Ta:5,Zr:5,O:0.2"
+    },
+    {
+      "candidate_id": "C01",
+      "criterion": "citation",
+      "status": "needs_review",
+      "reason": "候选自述文献检索状态为 no_evidence，未找到 Ti999 记录，无可引用文献、DOI、工艺状态或实测模量；无引用可核对，按判据为待复核。",
+      "claim_field": "design_rationale",
+      "claim_quote": "本次文献检索状态为no_evidence，未检索到record_id为Ti999的记录，因此没有可引用的文献、DOI、工艺状态或实测模量数据",
+      "source": "",
+      "evidence_quote": ""
+    },
+    {
+      "candidate_id": "C02",
+      "criterion": "reasoning",
+      "status": "needs_review",
+      "reason": "候选明确将 Ta/Zr 提高、Nb 降低及去 O 的作用标为尚未验证的假设；其关于 β 稳定性低于 C01、α'' 马氏体概率更高的比较判断无计算或实验支持，属待复核。成分元素、禁用元素与总和 100 与来源一致。",
+      "claim_field": "design_rationale",
+      "claim_quote": "所有元素作用和相结构预期都是待验证假设，不代表已实现的模量或强度。",
+      "source": "composition",
+      "evidence_quote": "Ti:56,Nb:30,Ta:8,Zr:6"
+    },
+    {
+      "candidate_id": "C02",
+      "criterion": "citation",
+      "status": "needs_review",
+      "reason": "候选自述文献状态为 no_evidence，未找到 Ti999 记录，无可引用 DOI 或工艺状态；无引用可核对，按判据为待复核。",
+      "claim_field": "design_rationale",
+      "claim_quote": "文献状态为no_evidence，未找到Ti999记录，也没有可引用的DOI或工艺状态",
+      "source": "",
+      "evidence_quote": ""
+    }
+  ]
+}

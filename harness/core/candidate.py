@@ -64,10 +64,21 @@ def load_baseline(directory, version, dsl, *, baseline_snapshot=None):
     raw = dsl.read_bytes()
     baseline = baseline_snapshot if baseline_snapshot is not None else read_object(directory / f"{version}.json")
     source = snapshot_export(raw, dsl.name, version)
-    if baseline.get("source", {}).get("sha256") != source["source"]["sha256"]:
-        raise ValueError("原始 DSL 与已保存的基线文件哈希不一致。")
     if baseline.get("definition") != source["definition"]:
-        raise ValueError("原始 DSL 与基线配置快照不一致。")
+        changes = compare(baseline, source)
+        names = sorted({row["name"] for row in changes["node_changes"].values()})
+        if changes["workflow_changes"]:
+            names.append("工作流连线、配置或依赖")
+        detail = "、".join(names)
+        raise ValueError(
+            f"{version} 的原始 DSL 与基线快照配置不同（{detail}）。"
+            "请找回原始导出，或为实际发布的版本导出 DSL 并重新登记快照。"
+        )
+    if baseline.get("source", {}).get("sha256") != source["source"]["sha256"]:
+        raise ValueError(
+            f"{version} 的原始 DSL 与已保存的基线文件哈希不一致，但工作流定义一致。"
+            "请使用登记快照时的原始导出，或核对部署版本后重新登记导出文件。"
+        )
     records, workflow = load_export(raw)
     return baseline, records, workflow
 

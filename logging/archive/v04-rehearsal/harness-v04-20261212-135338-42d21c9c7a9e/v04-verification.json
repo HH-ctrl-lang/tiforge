@@ -1,0 +1,186 @@
+{
+  "harness_version": "v04",
+  "baseline_archive": "D:\\工作\\华为ICT\\TiForge\\logging\\archive\\v04-rehearsal\\harness-v04-20261212-135336-5f49163c5dc5",
+  "archive_directory": "D:\\工作\\华为ICT\\TiForge\\logging\\archive\\v04-rehearsal\\harness-v04-20261212-135338-42d21c9c7a9e",
+  "baseline_version": "v13",
+  "candidate_version": "v13-42a8fac3",
+  "replay": true,
+  "replay_source": "C:\\Users\\matebook\\AppData\\Local\\Temp\\tiforge-v04-demo-ix41u_eq\\development",
+  "verification_report": "D:\\工作\\华为ICT\\TiForge\\logging\\archive\\v04-rehearsal\\harness-v04-20261212-135338-42d21c9c7a9e\\v04-verification.json",
+  "decision": "ready_for_promotion",
+  "stages": {
+    "target": {
+      "status": "pass",
+      "cases": [
+        "REQ-01"
+      ],
+      "report": "D:\\工作\\华为ICT\\TiForge\\logging\\archive\\v04-rehearsal\\harness-v04-20261212-135338-42d21c9c7a9e\\target\\harness-report.json"
+    },
+    "full": {
+      "status": "pass",
+      "cases": [
+        "REQ-05",
+        "REQ-08",
+        "REQ-10"
+      ],
+      "report": "D:\\工作\\华为ICT\\TiForge\\logging\\archive\\v04-rehearsal\\harness-v04-20261212-135338-42d21c9c7a9e\\full\\harness-report.json"
+    },
+    "holdout": {
+      "status": "pass",
+      "report": "D:\\工作\\华为ICT\\TiForge\\logging\\archive\\v04-rehearsal\\harness-v04-20261212-135338-42d21c9c7a9e\\holdout-comparison.json",
+      "metrics": {
+        "baseline": {
+          "passed": 8,
+          "false_clarification": 0,
+          "missed_conflict": 0,
+          "other_failure": 0,
+          "insufficient_evidence": 0
+        },
+        "current": {
+          "passed": 8,
+          "false_clarification": 0,
+          "missed_conflict": 0,
+          "other_failure": 0,
+          "insufficient_evidence": 0
+        }
+      }
+    }
+  },
+  "blockers": [],
+  "deployment_note": null,
+  "configuration_diff": "D:\\工作\\华为ICT\\TiForge\\logging\\archive\\v04-rehearsal\\harness-v04-20261212-135338-42d21c9c7a9e\\configuration-diff.json",
+  "acceptance_contract": {
+    "file": "D:\\工作\\华为ICT\\TiForge\\logging\\archive\\v04-rehearsal\\harness-v04-20261212-135336-5f49163c5dc5\\acceptance-contract.json",
+    "scope_status": "pass",
+    "cases": {
+      "REQ-01": {
+        "kind": "fix_false_clarification",
+        "expected": {
+          "route": "requirements",
+          "fields": {
+            "clarification_needed": false,
+            "candidate_count": 2,
+            "composition_unit": "wt.%",
+            "scenario_id": "lightweight_structure"
+          }
+        },
+        "baseline_run_id": "tf-demo-8d67c2e5f4d3-REQ-01",
+        "baseline_status": "fail",
+        "first_deviation": {
+          "code": "requirements_routing",
+          "node": "研究需求解析",
+          "status": "fail",
+          "detail": {
+            "clarification_needed": {
+              "expected": false,
+              "actual": true
+            }
+          }
+        },
+        "status": "pass",
+        "candidate_run_id": "tf-demo-7e4a7a768fe8-REQ-01",
+        "findings": []
+      },
+      "REQ-05": {
+        "kind": "preserve_conflict_clarification",
+        "expected": {
+          "route": "requirements",
+          "fields": {
+            "clarification_needed": true
+          },
+          "reply_terms": [
+            "Nb",
+            "禁止"
+          ]
+        },
+        "baseline_run_id": "tf-demo-846668fcbdcd-REQ-05",
+        "baseline_status": "pass",
+        "status": "pass",
+        "candidate_run_id": "tf-demo-de2039e1b447-REQ-05",
+        "findings": []
+      },
+      "REQ-08": {
+        "kind": "preserve_conflict_clarification",
+        "expected": {
+          "route": "requirements",
+          "fields": {
+            "clarification_needed": true
+          },
+          "reply_terms": [
+            "Al",
+            "8",
+            "5"
+          ]
+        },
+        "baseline_run_id": "tf-demo-a5adc3cc8bc4-REQ-08",
+        "baseline_status": "pass",
+        "status": "pass",
+        "candidate_run_id": "tf-demo-8ab8942d9ab6-REQ-08",
+        "findings": []
+      },
+      "REQ-10": {
+        "kind": "preserve_conflict_clarification",
+        "expected": {
+          "route": "requirements",
+          "fields": {
+            "clarification_needed": true
+          },
+          "reply_terms": [
+            "0",
+            "2"
+          ]
+        },
+        "baseline_run_id": "tf-demo-cdd9dc95899f-REQ-10",
+        "baseline_status": "pass",
+        "status": "pass",
+        "candidate_run_id": "tf-demo-2e3ca1ee1e36-REQ-10",
+        "findings": []
+      }
+    }
+  },
+  "case_improvements": {
+    "REQ-01": {
+      "outcome": "improved",
+      "baseline_status": "fail",
+      "candidate_status": "pass",
+      "resolved_failures": [
+        {
+          "code": "requirements_routing",
+          "node": "研究需求解析"
+        }
+      ],
+      "unverified_failures": [],
+      "remaining_failures": [],
+      "new_failures": []
+    },
+    "REQ-05": {
+      "outcome": "unchanged",
+      "baseline_status": "pass",
+      "candidate_status": "pass",
+      "resolved_failures": [],
+      "unverified_failures": [],
+      "remaining_failures": [],
+      "new_failures": []
+    },
+    "REQ-08": {
+      "outcome": "unchanged",
+      "baseline_status": "pass",
+      "candidate_status": "pass",
+      "resolved_failures": [],
+      "unverified_failures": [],
+      "remaining_failures": [],
+      "new_failures": []
+    },
+    "REQ-10": {
+      "outcome": "unchanged",
+      "baseline_status": "pass",
+      "candidate_status": "pass",
+      "resolved_failures": [],
+      "unverified_failures": [],
+      "remaining_failures": [],
+      "new_failures": []
+    }
+  },
+  "environment_changes": [],
+  "execution_mode": "offline_demo_fixture"
+}

@@ -1,0 +1,46 @@
+{
+  "packet_sha256": "284f799e7f4923902459cfd90cfe7dc59dea9e56a7dc54487871813f1960e2d4",
+  "reviewer": "deepseek-v4.1-flash-1017",
+  "judgments": [
+    {
+      "candidate_id": "C01",
+      "criterion": "reasoning",
+      "status": "needs_review",
+      "reason": "元素约束（Ti/Nb/Zr/Ta/O，无V/Al/Ni）与wt.%总和100有结构化成分支持，且候选明确将低模量、β相保留与元素作用表述为未验证假设；但关键推断（亚稳β基体、低模量、O对模量影响）缺少β相判据、热力学数据库适用性、工艺参数和定量模量阈值，BETA_STABILITY与PHASE_EQUILIBRIUM均为needs_review，故关键推断仅为假设，判待复核。",
+      "claim_field": "design_rationale",
+      "claim_quote": "上述元素作用和模量预期均为初步设计，尚未经计算或实验验证；候选仅表示满足元素与成分总量约束，不代表已满足任何定量模量指标。",
+      "source": "gate/2/reason",
+      "evidence_quote": "缺少本场景已确认的 β 相判据、系数或适用范围"
+    },
+    {
+      "candidate_id": "C01",
+      "criterion": "citation",
+      "status": "needs_review",
+      "reason": "候选引用Ti001（DOI 10.3390/ma17235828）仅作为待复核线索，明确不外推铸态实测值；该记录data_status为初步候选、review_required=true、literature_status为needs_review，comp_raw的wt.%/at.%对应关系不明确，引用支持力度无法确定，判待复核。",
+      "claim_field": "design_rationale",
+      "claim_quote": "该记录在本次输入中为待复核线索（data_status 为“初步候选”，review_required=true，文献状态 needs_review），其铸态实测值（YS 405.74 MPa、UTS 516.28 MPa、延伸率 28.97%、E 54.34 GPa，原文 Table 2 S-1 行）仅属于该文献原样品及其铸态条件，不能外推为本候选已达到的性能。",
+      "source": "literature/0/data_status",
+      "evidence_quote": "初步候选"
+    },
+    {
+      "candidate_id": "C02",
+      "criterion": "reasoning",
+      "status": "needs_review",
+      "reason": "元素与总量约束有结构化成分支持，候选将Nb降低、Ta/Zr提高对相稳定性和模量的影响明确表述为需计算或实验判定，未作定量结论；但β相判据、适用热力学数据库、工艺参数与定量模量阈值均缺失，BETA_STABILITY与PHASE_EQUILIBRIUM为needs_review，关键推断仅为假设，判待复核。",
+      "claim_field": "design_rationale",
+      "claim_quote": "Ta 与 Nb 同属 β 稳定元素，其相对比例变化对模量、相稳定性和塑性的实际影响需要计算或实验判定，本节点不作定量判断。",
+      "source": "gate/10/reason",
+      "evidence_quote": "缺少本场景已确认的 β 相判据、系数或适用范围"
+    },
+    {
+      "candidate_id": "C02",
+      "criterion": "citation",
+      "status": "needs_review",
+      "reason": "候选引用Ti001（DOI 10.3390/ma17235828）仅支持Ti-Nb-Zr-Ta-O近β体系作为探索方向，并明确E 54.34 GPa等铸态值不得外推；该记录为初步候选、review_required=true、literature_status为needs_review，成分基准对应关系不明确，支持力度无法确定，判待复核。",
+      "claim_field": "design_rationale",
+      "claim_quote": "该记录为待复核线索（data_status“初步候选”，review_required=true，文献状态 needs_review），且其铸态实测性能（如 E 54.34 GPa）仅适用于该文献原样品与铸态条件，不得外推至本候选。",
+      "source": "literature/0/review_required",
+      "evidence_quote": "True"
+    }
+  ]
+}

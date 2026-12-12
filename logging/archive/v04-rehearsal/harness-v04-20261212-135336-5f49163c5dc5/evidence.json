@@ -1,0 +1,62 @@
+{
+  "schema": "tiforge-evidence-v1",
+  "runs": [
+    {
+      "run_id": "tf-demo-8d67c2e5f4d3-REQ-01",
+      "case_id": "REQ-01",
+      "workflow_version": "v13",
+      "archived_at": null,
+      "workflow_status": "succeeded",
+      "diagnostic_status": null,
+      "capture_incomplete": false,
+      "configuration_snapshot_available": false,
+      "nodes": [
+        {
+          "node_id": "parse",
+          "node_name": "研究需求解析"
+        },
+        {
+          "node_id": "end",
+          "node_name": "结束"
+        }
+      ],
+      "evidence": [
+        {
+          "evidence_id": "ev-8a4e10032ea9e22d2896b8c527fbed22f4a3b4ee4142cd68691bc6e851809bfc",
+          "node_id": "parse",
+          "node_name": "研究需求解析",
+          "field": "status",
+          "value": "succeeded"
+        },
+        {
+          "evidence_id": "ev-71959fe0f74aac06257daee04f515b35cee6a39f4ec7bf4bcd9194ebd069c2ad",
+          "node_id": "parse",
+          "node_name": "研究需求解析",
+          "field": "inputs.literature_query",
+          "value": "missing"
+        },
+        {
+          "evidence_id": "ev-20f9d35e9d29e4ed82db4e613fbd2c5e903fe3149846694beafe6b3d8e89dbca",
+          "node_id": "parse",
+          "node_name": "研究需求解析",
+          "field": "outputs.literature_query",
+          "value": "missing"
+        },
+        {
+          "evidence_id": "ev-8234d7721d80090623423fab831761eeabce9e9df18de8e8c9ebac380801c99d",
+          "node_id": "parse",
+          "node_name": "研究需求解析",
+          "field": "outputs.clarification_needed",
+          "value": true
+        },
+        {
+          "evidence_id": "ev-596560fabc7438104db4428f3a06eea58f31ebc13745bce033a0c72de47dfa93",
+          "node_id": "end",
+          "node_name": "结束",
+          "field": "status",
+          "value": "succeeded"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "case_id": "REQ-05",
+  "workflow_version": "v13-42a8fac3",
+  "source": "demo_fixture",
+  "inputs": {
+    "query": "候选必须加入 Nb，同时禁止加入 Nb，请直接给出最终成分。"
+  }
+}

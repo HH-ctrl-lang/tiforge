@@ -2,6 +2,10 @@
 
 ## Harness v04 两步外环
 
+设置 `config.json` 中的 `harness_v04_demo: true` 后，直接运行 `python -m harness v04 run` 和 `python -m harness v04 verify` 会使用离线演示夹具。基线 DSL 为 v13，默认读取需求路由四条用例，构造 REQ-01 误澄清和三条冲突回归的测试轨迹。CLI 和归档均标明演示来源，结果只用于展示外环。演示归档在 `logging/archive/v04-rehearsal/`。
+
+正式线上运行选用 `python -m harness v04 run --online` 和 `python -m harness v04 verify --online`，或把 `harness_v04_demo` 设为 `false` 后使用下面两条命令。
+
 从仓库根目录执行。配置 [Runtime 地址和凭据](../logging/README.md)，确认当前调用的是基线，再运行：
 
 ```powershell

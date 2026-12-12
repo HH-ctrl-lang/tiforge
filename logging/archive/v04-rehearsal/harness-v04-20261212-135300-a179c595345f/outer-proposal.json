@@ -1,0 +1,41 @@
+{
+  "status": "pending_import",
+  "workflow_version": "v13",
+  "archive_directory": "D:\\工作\\华为ICT\\TiForge\\logging\\archive\\v04-rehearsal\\harness-v04-20261212-135300-a179c595345f",
+  "evidence": "D:\\工作\\华为ICT\\TiForge\\logging\\archive\\v04-rehearsal\\harness-v04-20261212-135300-a179c595345f\\evidence.json",
+  "proposals": [
+    {
+      "finding": "requirements_routing",
+      "change": "核对需求解析的字段与澄清分支。",
+      "evidence": [
+        {
+          "case_id": "REQ-01",
+          "run_id": "tf-demo-f61a779bd980-REQ-01"
+        }
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "case_id": "REQ-01",
+      "run_id": "tf-demo-f61a779bd980-REQ-01",
+      "code": "requirements_routing",
+      "node": "研究需求解析",
+      "status": "fail",
+      "detail": {
+        "clarification_needed": {
+          "expected": false,
+          "actual": true
+        }
+      }
+    }
+  ],
+  "candidate": "v13-db138860",
+  "dsl": "D:\\工作\\华为ICT\\TiForge\\logging\\archive\\v04-rehearsal\\harness-v04-20261212-135300-a179c595345f\\candidates\\v13-db138860\\workflow-v13-db138860.jsonl",
+  "review": "D:\\工作\\华为ICT\\TiForge\\logging\\archive\\v04-rehearsal\\harness-v04-20261212-135300-a179c595345f\\candidates\\v13-db138860\\review.json",
+  "covered_findings": [
+    "requirements_routing"
+  ],
+  "unapplied_findings": {},
+  "acceptance_contract": "D:\\工作\\华为ICT\\TiForge\\logging\\archive\\v04-rehearsal\\harness-v04-20261212-135300-a179c595345f\\acceptance-contract.json"
+}

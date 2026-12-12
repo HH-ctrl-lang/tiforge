@@ -1,0 +1,8 @@
+{
+  "case_id": "REQ-01",
+  "workflow_version": "v13-db138860",
+  "source": "demo_fixture",
+  "inputs": {
+    "query": "为航空紧固件设计 2 种钛合金候选。Ti 为基体，仅允许使用 Ti、Al、V、Fe，禁止 Ta、Nb。成分采用 wt.%，总和为 100%。请分别给出设计理由、预期相结构和验证计划。"
+  }
+}

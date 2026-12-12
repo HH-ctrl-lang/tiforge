@@ -1,0 +1,13 @@
+{
+  "project_name": "TiForge",
+  "log_schema_version": "v06",
+  "workflow_version": "v17",
+  "harness_version": "v04",
+  "case_id": "REQ-01",
+  "session_id": "dd85bc9e-b2d3-48fb-9da3-4b0ab41b51d3",
+  "request_id": "ec821c3d-de8a-464b-96ad-17e364f6d29b",
+  "requested_at": "2026-12-12T11:18:07.989588+08:00",
+  "inputs": {
+    "query": "为航空紧固件设计 2 种钛合金候选。Ti 为基体，仅允许使用 Ti、Al、V、Fe，禁止 Ta、Nb。成分采用 wt.%，总和为 100%。请分别给出设计理由、预期相结构和验证计划。"
+  }
+}

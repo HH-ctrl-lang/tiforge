@@ -6,7 +6,7 @@ from pathlib import Path
 from shutil import copyfile
 from tempfile import TemporaryDirectory
 
-from . import v01, v02, v03
+from . import v01, v02, v03, v04_demo
 from ..core import holdout, holdout_agent, snapshot
 from ..core.common import read_object, write_json
 from ..core.evaluate import load_cases
@@ -52,8 +52,10 @@ def prepare(args):
         args.candidate_version = snapshot.version_name(args.candidate_version)
         if args.candidate_version.casefold() == args.workflow_version.casefold():
             raise ValueError("候选版本名必须与基线不同。")
+    v02.baseline_config(args.workflow_version, v03.SNAPSHOTS)
     args.deployment_note = deployment_note(args.deployment_note, args.workflow_version, args.replay)
-    metadata = {"source": "replay_file" if args.replay else "provided_file"}
+    source = "demo_fixture" if getattr(args, "demo", False) else "replay_file" if args.replay else "provided_file"
+    metadata = {"source": source}
     if args.holdout is None:
         development = load_cases(args.cases, default_semantic=True)
         if args.run_case not in development:
@@ -104,6 +106,45 @@ def verify(args):
     return result
 
 
+def dispatch(args):
+    # An explicit command option uses the regular Harness entry point.
+    options = (
+        "online", "cases", "run_case", "workflow_version", "candidate_version", "holdout",
+        "holdout_repeats", "deployment_note", "batch", "review_note", "replay",
+        "holdout_replay", "reason", "approve", "rollback",
+    )
+    action = prepare if args.step == "run" else verify
+    values = (getattr(args, name, None) for name in options)
+    if any(value is not None and value is not False for value in values):
+        return action(args)
+    config = read_object(v03.ARCHIVE.parents[1] / "config.json")
+    if config.get("harness_v04_demo") is not True:
+        return action(args)
+
+    print("Harness v04 离线演示：使用构造的测试轨迹，不调用智果。", file=sys.stderr)
+    args.demo = True
+    with TemporaryDirectory(prefix="tiforge-v04-demo-") as temporary:
+        fixtures = Path(temporary)
+        if args.step == "run":
+            args.cases = CASES
+            args.workflow_version = v04_demo.BASELINE
+            args.holdout = v04_demo.prepare_fixtures(fixtures, CASES, args.workflow_version, "baseline")
+        else:
+            args.batch = v03.round_path(None, engine=VERSION, replay=True)
+            marker = read_object(args.batch / holdout_agent.SOURCE)
+            if marker.get("source") != "demo_fixture":
+                raise ValueError("最近的离线批次不是演示批次，请先运行 python -m harness v04 run。")
+            proposal = read_object(args.batch / "outer-proposal.json")
+            v04_demo.prepare_fixtures(fixtures, args.batch / "comparison-cases.jsonl",
+                                     proposal["candidate"], "candidate", args.batch / holdout.SUITE)
+        args.replay = fixtures / "development"
+        args.holdout_replay = fixtures / "holdout"
+        result = action(args) | {"execution_mode": "offline_demo_fixture"}
+        if args.step == "verify":
+            write_json(Path(result["verification_report"]), result)
+        return result
+
+
 def configure(parser):
     steps = parser.add_subparsers(dest="step", required=True)
     first = steps.add_parser("run", help="采集基线并直接生成候选 DSL")
@@ -116,7 +157,8 @@ def configure(parser):
     first.add_argument("--deployment-note", help="已确认部署的记录，省略时交互确认")
     first.add_argument("--replay", type=Path, help="离线开发基线归档")
     first.add_argument("--holdout-replay", type=Path, help="离线留出基线的复跑归档父目录")
-    first.set_defaults(run=v03.cli, action=prepare, harness_version=VERSION)
+    first.add_argument("--online", action="store_true", help="使用已发布 Runtime，跳过离线演示默认配置")
+    first.set_defaults(run=v03.cli, action=dispatch, harness_version=VERSION)
 
     second = steps.add_parser("verify", help="候选部署后分级验收，或验证批准与回退")
     second.add_argument("--batch", type=Path, help="指定基线批次，省略时使用最近的 v04 基线批次")
@@ -128,4 +170,5 @@ def configure(parser):
     choice = second.add_mutually_exclusive_group()
     choice.add_argument("--approve", action="store_true", help="复验通过后登记接受版本")
     choice.add_argument("--rollback", action="store_true", help="恢复基线部署后复跑并登记回退")
-    second.set_defaults(run=v03.cli, action=verify, harness_version=VERSION)
+    second.add_argument("--online", action="store_true", help="验收已发布 Runtime，跳过离线演示默认配置")
+    second.set_defaults(run=v03.cli, action=dispatch, harness_version=VERSION)

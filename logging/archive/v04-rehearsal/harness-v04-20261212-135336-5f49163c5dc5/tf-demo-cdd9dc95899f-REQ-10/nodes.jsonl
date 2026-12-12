@@ -1,0 +1,2 @@
+{"run_id": "tf-demo-cdd9dc95899f-REQ-10", "node_id": "parse", "node_name": "研究需求解析", "status": "succeeded", "outputs": {"task_type": "unspecified", "clarification_needed": true, "clarification_questions": ["请确认0、2相关约束。"]}}
+{"run_id": "tf-demo-cdd9dc95899f-REQ-10", "node_id": "end", "node_name": "结束", "status": "succeeded", "outputs": {"responseContent": "请确认0、2相关约束。"}}

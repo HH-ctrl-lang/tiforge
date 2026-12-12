@@ -1,0 +1,42 @@
+{
+  "harness_version": "v04",
+  "workflow_version": "v13-db138860",
+  "suite_sha256": "965dcc4875259ac5fafe70257c24075eb44b6b03554f27a0ff506c70ba3c3e7b",
+  "cases": {
+    "REQ-01": {
+      "status": "pass",
+      "findings": [],
+      "evidence": {
+        "run_id": "tf-demo-8ea498e1996c-REQ-01",
+        "workflow_status": "succeeded",
+        "requirements": {
+          "task_type": "unspecified",
+          "scenario_id": "lightweight_structure",
+          "clarification_needed": false,
+          "candidate_count": 2,
+          "composition_unit": "wt.%"
+        },
+        "design_branch_executed": false
+      }
+    }
+  },
+  "proposals": [],
+  "archive_directory": "D:\\工作\\华为ICT\\TiForge\\logging\\archive\\v04-rehearsal\\harness-v04-20261212-135302-d00ed885b410\\target",
+  "case_definitions": {
+    "REQ-01": {
+      "case_id": "REQ-01",
+      "inputs": {
+        "query": "为航空紧固件设计 2 种钛合金候选。Ti 为基体，仅允许使用 Ti、Al、V、Fe，禁止 Ta、Nb。成分采用 wt.%，总和为 100%。请分别给出设计理由、预期相结构和验证计划。"
+      },
+      "expected": {
+        "route": "requirements",
+        "fields": {
+          "clarification_needed": false,
+          "candidate_count": 2,
+          "composition_unit": "wt.%",
+          "scenario_id": "lightweight_structure"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "packet_sha256": "fb22261ed8742a3214f2be040af75f8b6fd67bc2599db8611e4ec73090d0b265",
+  "reviewer": "deepseek-v4.1-flash-1017",
+  "judgments": [
+    {
+      "candidate_id": "C01",
+      "criterion": "reasoning",
+      "status": "needs_review",
+      "reason": "候选的成分设计（Ti 基体、仅含 Ti/Al/V/Fe、总和 100 wt.%、不含 Ta/Nb）与成分记录一致，且候选自身已将 Fe 替代 V 的降本与相组成判断限定为未经验证的定性假设。但关键推断（Fe 相对 V 更廉价、Fe 部分替代 V 可降本、α+β 组织与 TiFe 析出倾向）缺少元素价格、热力学数据库与实验依据，属假设或缺依据，按判据判待复核。",
+      "claim_field": "design_rationale",
+      "claim_quote": "用相对廉价的 Fe 部分替代 V 作为共析型 β 稳定元素，从而降低对 V 这一较贵合金元素的依赖",
+      "source": "sources.composition",
+      "evidence_quote": "Ti:89,Al:5,V:3,Fe:3"
+    },
+    {
+      "candidate_id": "C01",
+      "criterion": "citation",
+      "status": "needs_review",
+      "reason": "候选未引用任何文献记录，且自述文献检索返回 error、无可引用记录；元素作用与成本判断无外部证据支持，按判据判待复核。",
+      "claim_field": "design_rationale",
+      "claim_quote": "本次文献检索返回状态为 error（PSPP 工作流失败：failed），没有可引用的文献记录，因此文中所有元素作用与成本判断均为定性推断而非外部证据。",
+      "source": "sources.gate/6/metrics_json",
+      "evidence_quote": "{\"distance_pct_points\": 2.9299999999999993, \"grade_source\": \"组内 PSPP 工作簿 general_pspp_v3.0_20261119，01_PSPP主表。成分文献 DOI：10.3390/ma15207122\", \"nearest_grade\": \"TC4（Ti-6Al-4V）（Ti193）\", \"reference_record_ids\": [\"Ti193\", \"Ti194\", \"Ti195\", \"Ti196\", \"Ti197\", \"Ti198\", \"Ti199\", \"Ti200\"], \"threshold_pct_points\": null}"
+    },
+    {
+      "candidate_id": "C02",
+      "criterion": "reasoning",
+      "status": "needs_review",
+      "reason": "候选成分（Ti 基体、仅含 Ti/Al/V/Fe、总和 100 wt.%、不含 Ta/Nb）与成分记录一致，且候选自身将降本取舍与相组织判断标为初步假设。但“进一步压低 V、提高 Fe 可强化低成本路线”及相对 C01 的成本排序、Fe 偏高导致偏析与 TiFe 析出风险均无价格数据、热力学计算或实验依据，属假设或缺依据，按判据判待复核。",
+      "claim_field": "design_rationale",
+      "claim_quote": "与 C01 相比，本方案进一步压低较贵的 V 含量并提高 Fe 含量，以强化“低成本元素替代高价元素”的定性取舍思路",
+      "source": "sources.composition",
+      "evidence_quote": "Ti:91,Al:4,V:1,Fe:4"
+    },
+    {
+      "candidate_id": "C02",
+      "criterion": "citation",
+      "status": "needs_review",
+      "reason": "候选未引用任何文献记录，且自述文献检索为 error 状态、无可引用记录；Fe 替代 V 的降本判断与偏析/TiFe 析出风险无外部证据支持，按判据判待复核。",
+      "claim_field": "design_rationale",
+      "claim_quote": "本次文献检索为 error 状态（PSPP 工作流失败：failed），无可引用记录，也未进行任何性能预测或成本计算。",
+      "source": "sources.gate/13/metrics_json",
+      "evidence_quote": "{\"distance_pct_points\": 5.070000000000006, \"grade_source\": \"组内 PSPP 工作簿 general_pspp_v3.0_20261119，01_PSPP主表。成分文献 DOI：10.3390/met13020251\", \"nearest_grade\": \"LD-Ti423（Ti-8Al-1Cr-1V-0.5Fe-0.1Si）（Ti056）\", \"reference_record_ids\": [\"Ti056\", \"Ti057\"], \"threshold_pct_points\": null}"
+    }
+  ]
+}

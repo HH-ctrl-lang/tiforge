@@ -1,0 +1,329 @@
+{
+  "schema": "tiforge-evidence-v1",
+  "runs": [
+    {
+      "run_id": "tf-20261212-111807-dce503243b96",
+      "case_id": "REQ-01",
+      "workflow_version": "v17",
+      "archived_at": "2026-12-12T11:21:20.510880+08:00",
+      "workflow_status": "succeeded",
+      "diagnostic_status": "normal",
+      "capture_incomplete": false,
+      "configuration_snapshot_available": false,
+      "nodes": [
+        {
+          "node_id": "node_start",
+          "node_name": "开始"
+        },
+        {
+          "node_id": "node_1794213327708",
+          "node_name": "研究需求解析"
+        },
+        {
+          "node_id": "node_1795156325217",
+          "node_name": "判断"
+        },
+        {
+          "node_id": "node_1795592328332",
+          "node_name": "文献知识提取"
+        },
+        {
+          "node_id": "node_llm",
+          "node_name": "候选材料设计"
+        },
+        {
+          "node_id": "node_outer_gate_scenario",
+          "node_name": "选择物理守门场景"
+        },
+        {
+          "node_id": "node_1796394975740",
+          "node_name": "钛合金守门"
+        },
+        {
+          "node_id": "node_1796545339916",
+          "node_name": "循环"
+        },
+        {
+          "node_id": "node_1796544512930",
+          "node_name": "计算评估"
+        },
+        {
+          "node_id": "node_1796546180050",
+          "node_name": "代码"
+        },
+        {
+          "node_id": "node_1796652275746",
+          "node_name": "代理预测"
+        },
+        {
+          "node_id": "node_1796544512930",
+          "node_name": "计算评估"
+        },
+        {
+          "node_id": "node_1796546180050",
+          "node_name": "代码"
+        },
+        {
+          "node_id": "node_1796652275746",
+          "node_name": "代理预测"
+        },
+        {
+          "node_id": "node_1794399203044",
+          "node_name": "候选方案审查"
+        },
+        {
+          "node_id": "node_1795923867846",
+          "node_name": "实验规划"
+        },
+        {
+          "node_id": "node_1795157280936",
+          "node_name": "整理输出结果"
+        },
+        {
+          "node_id": "node_end",
+          "node_name": "结束"
+        }
+      ],
+      "evidence": [
+        {
+          "evidence_id": "ev-82c451176ea895998db9fcf45e27538a2f0c9ecffba3dc642ea4b09f859a16e0",
+          "node_id": "node_start",
+          "node_name": "开始",
+          "field": "status",
+          "value": "succeeded"
+        },
+        {
+          "evidence_id": "ev-5eb73b12eca365ba2ee0892ad148d69c39bcaf07a2d85b118fc576e016846970",
+          "node_id": "node_1794213327708",
+          "node_name": "研究需求解析",
+          "field": "status",
+          "value": "succeeded"
+        },
+        {
+          "evidence_id": "ev-2ea1e930ed76ee47a1746396ddedaa03f20e2ba158c5a186640c07f2fb7c747c",
+          "node_id": "node_1794213327708",
+          "node_name": "研究需求解析",
+          "field": "inputs.literature_query",
+          "value": "missing"
+        },
+        {
+          "evidence_id": "ev-e67c07044f290abc5a2190d5ec23542e865e469d265028dc48eb703c8ea556f3",
+          "node_id": "node_1794213327708",
+          "node_name": "研究需求解析",
+          "field": "outputs.literature_query",
+          "value": "nonempty"
+        },
+        {
+          "evidence_id": "ev-d3d70dc3898389e40902cf4a5a596309fab56629835bb1d56b8e5cb14e62fce9",
+          "node_id": "node_1794213327708",
+          "node_name": "研究需求解析",
+          "field": "outputs.clarification_needed",
+          "value": false
+        },
+        {
+          "evidence_id": "ev-8bd354f346c01cbb1dc5497e718ec9a880530f018cbc9c2e6b51a97fe6e79d5f",
+          "node_id": "node_1795156325217",
+          "node_name": "判断",
+          "field": "status",
+          "value": "succeeded"
+        },
+        {
+          "evidence_id": "ev-c218cb827f9d12a4bc289d34dd41bf83999b9e5c44d3c288424e4a18fa2c9b62",
+          "node_id": "node_1795592328332",
+          "node_name": "文献知识提取",
+          "field": "status",
+          "value": "succeeded"
+        },
+        {
+          "evidence_id": "ev-bd767ed3f108254e817ac1543016b893aefc769615ade01a90508089127f9aa5",
+          "node_id": "node_1795592328332",
+          "node_name": "文献知识提取",
+          "field": "inputs.literature_query",
+          "value": "nonempty"
+        },
+        {
+          "evidence_id": "ev-7090e9d1318f5bfca49eac2795196ca73a05526fe54465354052fa349c5aa89a",
+          "node_id": "node_1795592328332",
+          "node_name": "文献知识提取",
+          "field": "outputs.literature_query",
+          "value": "missing"
+        },
+        {
+          "evidence_id": "ev-0689621213e8b6b2921e9bf059dff228ec00141580510e79322e796541d7b99e",
+          "node_id": "node_1795592328332",
+          "node_name": "文献知识提取",
+          "field": "outputs.status",
+          "value": "no_evidence"
+        },
+        {
+          "evidence_id": "ev-a58c73c098f9558cee4039634d8712e1de01bdefbd66e6be0d6d015bf1656f47",
+          "node_id": "node_llm",
+          "node_name": "候选材料设计",
+          "field": "status",
+          "value": "succeeded"
+        },
+        {
+          "evidence_id": "ev-25c84d3f14f9217459be6c90b91413c61d6ac0cb6884b20286b181cd0fc81e23",
+          "node_id": "node_llm",
+          "node_name": "候选材料设计",
+          "field": "inputs.clarification_needed",
+          "value": false
+        },
+        {
+          "evidence_id": "ev-ba020a5dfab95818f3f69b819918371ef963378e0eff23fe5b9ab1b1bc1caefc",
+          "node_id": "node_outer_gate_scenario",
+          "node_name": "选择物理守门场景",
+          "field": "status",
+          "value": "succeeded"
+        },
+        {
+          "evidence_id": "ev-660bd24a808463cf8678cb2ff14f51357d0cc2e12e425159160db694265376d0",
+          "node_id": "node_1796394975740",
+          "node_name": "钛合金守门",
+          "field": "status",
+          "value": "succeeded"
+        },
+        {
+          "evidence_id": "ev-3e66459327dc3e81efae0033e9dc4def954eacefe3e05a0d6baa4ddd86e8ae89",
+          "node_id": "node_1796394975740",
+          "node_name": "钛合金守门",
+          "field": "inputs.clarification_needed",
+          "value": false
+        },
+        {
+          "evidence_id": "ev-d0c45c34cda8cad2f3f4a96d73b949348e53f352295c5b9c743b7ddba6c73073",
+          "node_id": "node_1796394975740",
+          "node_name": "钛合金守门",
+          "field": "outputs.all_passed",
+          "value": false
+        },
+        {
+          "evidence_id": "ev-48388e566cb13d15536845890bbedc50dd3ccad41c61c6eec0d9279bdd30716e",
+          "node_id": "node_1796394975740",
+          "node_name": "钛合金守门",
+          "field": "outputs.status",
+          "value": "needs_review"
+        },
+        {
+          "evidence_id": "ev-85c5ed9934f8666d462f015ae779039e7b122f6976f4e6a0d26071fbaa49b3f6",
+          "node_id": "node_1796545339916",
+          "node_name": "循环",
+          "field": "status",
+          "value": "succeeded"
+        },
+        {
+          "evidence_id": "ev-dcb38aefbc99c54b7294bac90e8a5fe4b28aafd9415508d0a34254aa42798643",
+          "node_id": "node_1796544512930",
+          "node_name": "计算评估",
+          "field": "status",
+          "value": "succeeded"
+        },
+        {
+          "evidence_id": "ev-5cf7ad52f8650cff18bc0f2f11ecb20e096acf006b097e111e5b7c0c7d45dd43",
+          "node_id": "node_1796544512930",
+          "node_name": "计算评估",
+          "field": "outputs.status",
+          "value": "needs_review"
+        },
+        {
+          "evidence_id": "ev-37173deac34e699dd076f3fae10fe7792588cd17fcc33d82d2f9d48bed440cab",
+          "node_id": "node_1796546180050",
+          "node_name": "代码",
+          "field": "status",
+          "value": "succeeded"
+        },
+        {
+          "evidence_id": "ev-a1b7899c56f20a50327105274c000cace017773f2ec26492a5655d528f9c4db9",
+          "node_id": "node_1796546180050",
+          "node_name": "代码",
+          "field": "inputs.status",
+          "value": "needs_review"
+        },
+        {
+          "evidence_id": "ev-4114fd57d5dfaa0ad1d23c9eb3c205b647180d3d2f3695dd35b049ee469020db",
+          "node_id": "node_1796652275746",
+          "node_name": "代理预测",
+          "field": "status",
+          "value": "succeeded"
+        },
+        {
+          "evidence_id": "ev-dcb38aefbc99c54b7294bac90e8a5fe4b28aafd9415508d0a34254aa42798643",
+          "node_id": "node_1796544512930",
+          "node_name": "计算评估",
+          "field": "status",
+          "value": "succeeded"
+        },
+        {
+          "evidence_id": "ev-5cf7ad52f8650cff18bc0f2f11ecb20e096acf006b097e111e5b7c0c7d45dd43",
+          "node_id": "node_1796544512930",
+          "node_name": "计算评估",
+          "field": "outputs.status",
+          "value": "needs_review"
+        },
+        {
+          "evidence_id": "ev-37173deac34e699dd076f3fae10fe7792588cd17fcc33d82d2f9d48bed440cab",
+          "node_id": "node_1796546180050",
+          "node_name": "代码",
+          "field": "status",
+          "value": "succeeded"
+        },
+        {
+          "evidence_id": "ev-a1b7899c56f20a50327105274c000cace017773f2ec26492a5655d528f9c4db9",
+          "node_id": "node_1796546180050",
+          "node_name": "代码",
+          "field": "inputs.status",
+          "value": "needs_review"
+        },
+        {
+          "evidence_id": "ev-4114fd57d5dfaa0ad1d23c9eb3c205b647180d3d2f3695dd35b049ee469020db",
+          "node_id": "node_1796652275746",
+          "node_name": "代理预测",
+          "field": "status",
+          "value": "succeeded"
+        },
+        {
+          "evidence_id": "ev-2988c09ca81493933e8d3aadecf875df74e7191cf81ac80b656ea8f06d03fbda",
+          "node_id": "node_1794399203044",
+          "node_name": "候选方案审查",
+          "field": "status",
+          "value": "succeeded"
+        },
+        {
+          "evidence_id": "ev-4df6876841442b3c9df76911f870237fa65ed9326a7bf1aab308f449ce2357bd",
+          "node_id": "node_1794399203044",
+          "node_name": "候选方案审查",
+          "field": "inputs.clarification_needed",
+          "value": false
+        },
+        {
+          "evidence_id": "ev-9bc214986229cc1ab01fe22c9b81195952c207cdfea5880d511a6b798eb8cf0f",
+          "node_id": "node_1794399203044",
+          "node_name": "候选方案审查",
+          "field": "inputs.all_passed",
+          "value": false
+        },
+        {
+          "evidence_id": "ev-19eee4165c0a1c116a3883290039dccaf501ebb03b72851850a6578d2a1c8ecc",
+          "node_id": "node_1795923867846",
+          "node_name": "实验规划",
+          "field": "status",
+          "value": "succeeded"
+        },
+        {
+          "evidence_id": "ev-152d73712b2f72d24fe721fd0b0b3cc38c1f865c00bfbc0c1cd7f2606d057de5",
+          "node_id": "node_1795157280936",
+          "node_name": "整理输出结果",
+          "field": "status",
+          "value": "succeeded"
+        },
+        {
+          "evidence_id": "ev-c121ea1d9a0de6919fa4deea730eb3ec104fd44e1046a8ede508be8625d12cfb",
+          "node_id": "node_end",
+          "node_name": "结束",
+          "field": "status",
+          "value": "succeeded"
+        }
+      ]
+    }
+  ]
+}

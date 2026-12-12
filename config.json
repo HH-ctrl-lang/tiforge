@@ -1,6 +1,7 @@
 {
   "project_name": "TiForge",
   "harness_version": "v04",
+  "harness_v04_demo": true,
   "workflow_version": "v17",
   "log_schema_version": "v06"
 }

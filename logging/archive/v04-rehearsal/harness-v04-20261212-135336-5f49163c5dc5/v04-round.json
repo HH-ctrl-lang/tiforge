@@ -1,0 +1,40 @@
+{
+  "workflow_version": "v13",
+  "target_cases": [
+    "REQ-01"
+  ],
+  "replay": true,
+  "baseline_replay_source": "C:\\Users\\matebook\\AppData\\Local\\Temp\\tiforge-v04-demo-tborf3g0\\development",
+  "configuration_source": "D:\\工作\\华为ICT\\TiForge\\harness\\snapshots\\candidates\\v13\\workflow-v13.jsonl",
+  "configuration_sha256": "8e474a04a25c2a57ce439c248e7f66814b092b16b57920f36195358db14662ab",
+  "suite_sha256": "4a763f234a8b514ca249a670a9aa97f12ba4a158abc95170f6c20c330bb45400",
+  "evaluator_sha256": {
+    "core/common.py": "b5b52f23632ae47678f16aecfe9bc4411b1d42edc34961410fdf98d096ea11f3",
+    "core/evaluate.py": "f2041aa20c576dd4e5302341575dd138d123aed3e06e9f63eb36fb2c19238e3f",
+    "core/reference_review.py": "a4b09c9874e52642dfb3f1d87984fbb1e32df39f1e61e6f9e6dec31a36d500d1",
+    "semantic.py": "1b21cf4c1492c1e1566e12f2ab826d553ac413c11d6dab040cd2b8e57a44ba58",
+    "core/model_agent.py": "3d254ea911771bcad74cebecc7308339557954ac995a07a84d2fc5319f20066a",
+    "engine/v01.py": "7228086bd9a39d81e5114831235ff33f0bf1a4574bd8a39c8f96098da4844e13",
+    "core/regress.py": "396eab0673026bca361b5cb1d6ab5dbc4b7c1dc49a21c566067b9b13357d3566",
+    "engine/v03.py": "6a657fc51e664cf9d42cd2f695cace204c2dc034e7d3eeaeb4923cbb62e7077d",
+    "core/acceptance.py": "3e3dbc0dcfb51cc73dbc827fba2fd8836e4d8edad592bdede8f46a069f064088",
+    "core/holdout.py": "c4d3fa31a64bf7f299bb0e4a8bf4469b1511b4475d1b80190fb77b118cce209c",
+    "core/phase.py": "adaacac9ae52318bbc258377804a9cee8e3db6a89a9c43654af7755f48c2704c",
+    "core/constraint_scope.py": "d1a17fabc96d6ee834787e894c8b90ded856629030de371595ad9a63d2f21d03",
+    "core/surrogate.py": "020d31b4d26110cba94873ddb993d2b1d03a05ce259a130471c47153b3f5ccf4",
+    "logging/scripts/normalize_runtime_events.py": "6e12c2b44127553d8c1e61f7d42b3c4784d7d63396dde9bcc173de75d7771f75",
+    "logging/scripts/generate_scientific_outcomes.py": "638ad38952c84cee0d55db26266fd1c3b9cff480ff2d90bcef5f69c016e4a106",
+    "logging/scripts/tool_results.py": "8211407407e107efebae3f9df89c64bbb04a971dbca320ade96e166ee0166165",
+    "logging/scripts/diagnose_runs.py": "5f4e84d4a7006666356ac35257f16381e58e66874bd768ca8ff71e4fb82fe1a3"
+  },
+  "baseline_report_sha256": "05ee72cd6448963d4b736b6521b80e76cc30dd2976b22889ac963bb2a5f64beb",
+  "deployment_note": null,
+  "holdout": {
+    "suite_sha256": "bf083d466eab8bdfb45118f376036d1b8d6d7a3a844087de5c99ea19d52c54f9",
+    "repeats": 2,
+    "reports_sha256": [
+      "82bc3c27014cb9b8301bc7387343be486fec23bd7c669db68d07f6893114f2af",
+      "3549ecc1163de5a298b802bb45300d833c59627a64d269945885fac01cb98542"
+    ]
+  }
+}

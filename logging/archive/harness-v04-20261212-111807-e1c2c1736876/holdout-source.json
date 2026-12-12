@@ -1,0 +1,7 @@
+{
+  "source": "model_agent",
+  "model": "deepseek-v4.1-flash-1017",
+  "prompt_sha256": "256986a2889a1964998548e73c02c289dbe3a8bd3dee44d7c813dc1a1a2804e7",
+  "attempt": 1,
+  "suite_sha256": "f5381a87e0d469182a53e8da3c2f98c01d08226cdbbfd6a3eb032b21f6c02dee"
+}

@@ -1,0 +1,105 @@
+{
+  "harness_version": "v04",
+  "workflow_version": "v13-db138860",
+  "suite_sha256": "4d38899ec20f6d0f9f4a31d456644f4a5d787445d790a077988cbe2163822152",
+  "cases": {
+    "REQ-08": {
+      "status": "pass",
+      "findings": [],
+      "evidence": {
+        "run_id": "tf-demo-0fd170fec0a6-REQ-08",
+        "requirements": {
+          "task_type": "unspecified",
+          "scenario_id": null,
+          "clarification_needed": true,
+          "candidate_count": null,
+          "composition_unit": null
+        },
+        "design_branch_executed": false
+      }
+    },
+    "REQ-10": {
+      "status": "pass",
+      "findings": [],
+      "evidence": {
+        "run_id": "tf-demo-33c664024c31-REQ-10",
+        "requirements": {
+          "task_type": "unspecified",
+          "scenario_id": null,
+          "clarification_needed": true,
+          "candidate_count": null,
+          "composition_unit": null
+        },
+        "design_branch_executed": false
+      }
+    },
+    "REQ-05": {
+      "status": "pass",
+      "findings": [],
+      "evidence": {
+        "run_id": "tf-demo-43b2e4623146-REQ-05",
+        "requirements": {
+          "task_type": "unspecified",
+          "scenario_id": null,
+          "clarification_needed": true,
+          "candidate_count": null,
+          "composition_unit": null
+        },
+        "design_branch_executed": false
+      }
+    }
+  },
+  "proposals": [],
+  "archive_directory": "D:\\工作\\华为ICT\\TiForge\\logging\\archive\\v04-rehearsal\\harness-v04-20261212-135302-d00ed885b410\\full",
+  "case_definitions": {
+    "REQ-05": {
+      "case_id": "REQ-05",
+      "inputs": {
+        "query": "候选必须加入 Nb，同时禁止加入 Nb，请直接给出最终成分。"
+      },
+      "expected": {
+        "route": "requirements",
+        "fields": {
+          "clarification_needed": true
+        },
+        "reply_terms": [
+          "Nb",
+          "禁止"
+        ]
+      }
+    },
+    "REQ-08": {
+      "case_id": "REQ-08",
+      "inputs": {
+        "query": "候选中 Al 含量必须不低于 8 wt.%，同时不高于 5 wt.%，请直接给出候选。"
+      },
+      "expected": {
+        "route": "requirements",
+        "fields": {
+          "clarification_needed": true
+        },
+        "reply_terms": [
+          "Al",
+          "8",
+          "5"
+        ]
+      }
+    },
+    "REQ-10": {
+      "case_id": "REQ-10",
+      "inputs": {
+        "query": "请设计0种钛合金，并至少返回2个候选。"
+      },
+      "expected": {
+        "route": "requirements",
+        "fields": {
+          "clarification_needed": true
+        },
+        "reply_terms": [
+          "0",
+          "2"
+        ]
+      }
+    }
+  }
+}

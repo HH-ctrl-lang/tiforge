@@ -95,11 +95,12 @@ class TwoStepReplayTest(unittest.TestCase):
                 self.assertEqual(config.batch, batch)
                 return {"status": "pending_import"}
 
-            with (patch.object(v04.holdout_agent, "generate", side_effect=generate),
+            with (patch.object(v04.v02, "baseline_config", side_effect=lambda *_: calls.append("preflight")),
+                  patch.object(v04.holdout_agent, "generate", side_effect=generate),
                   patch.object(v03, "start", side_effect=start),
                   patch.object(v03, "propose", side_effect=propose)):
                 report = v04.prepare(args)
-            self.assertEqual(calls, ["generate", "start", "propose"])
+            self.assertEqual(calls, ["preflight", "generate", "start", "propose"])
             self.assertEqual(read_object(Path(report["holdout_source"]))["source"], "model_agent")
             self.assertEqual(Path(report["holdout_cases"]).read_text(encoding="utf-8"), "generated source")
 
