@@ -1,0 +1,166 @@
+{
+  "schema": "tiforge-evidence-v1",
+  "runs": [
+    {
+      "run_id": "tf-20261212-143545-3b210483902d",
+      "case_id": "HOLD-AUTO-01",
+      "workflow_version": "v17",
+      "archived_at": "2026-12-12T14:40:05.908342+08:00",
+      "workflow_status": "failed",
+      "diagnostic_status": "failed",
+      "capture_incomplete": true,
+      "configuration_snapshot_available": false,
+      "nodes": [
+        {
+          "node_id": "node_start",
+          "node_name": "开始"
+        },
+        {
+          "node_id": "node_1794213327708",
+          "node_name": "研究需求解析"
+        },
+        {
+          "node_id": "node_1795156325217",
+          "node_name": "判断"
+        },
+        {
+          "node_id": "node_1795592328332",
+          "node_name": "文献知识提取"
+        },
+        {
+          "node_id": "node_llm",
+          "node_name": "候选材料设计"
+        },
+        {
+          "node_id": "node_outer_gate_scenario",
+          "node_name": "选择物理守门场景"
+        },
+        {
+          "node_id": "node_1796394975740",
+          "node_name": "钛合金守门"
+        }
+      ],
+      "evidence": [
+        {
+          "evidence_id": "ev-d71b839308db05686bbbcadf7273fdb67ae2248d2f1f4a56712b9dfcfd4b8c74",
+          "node_id": null,
+          "node_name": null,
+          "field": "capture_error.kind",
+          "value": "request_error"
+        },
+        {
+          "evidence_id": "ev-a7b8fd729c3a214976151a11dab21c725646be1c73e2872bc773c8f0bd489ac5",
+          "node_id": null,
+          "node_name": null,
+          "field": "capture_error.exception_type",
+          "value": "ConnectionError"
+        },
+        {
+          "evidence_id": "ev-40d99b24c09319a90aaf05f4b131490f6c73c08b3250129200c47fb2a98bc2a3",
+          "node_id": "node_start",
+          "node_name": "开始",
+          "field": "status",
+          "value": "succeeded"
+        },
+        {
+          "evidence_id": "ev-a621908c1e085fa6c511ae7cc23cd6a94f2e4df4fa54369269644d954981d627",
+          "node_id": "node_1794213327708",
+          "node_name": "研究需求解析",
+          "field": "status",
+          "value": "succeeded"
+        },
+        {
+          "evidence_id": "ev-fd6a6c89a2c525e624c1960833ba03671f4dc1465014e6c2e11b069d91367f0a",
+          "node_id": "node_1794213327708",
+          "node_name": "研究需求解析",
+          "field": "inputs.literature_query",
+          "value": "missing"
+        },
+        {
+          "evidence_id": "ev-ae8e306854753b56dfab168a0a605ec86ea8bb3696b18b0f7a77e563fd4ac0a4",
+          "node_id": "node_1794213327708",
+          "node_name": "研究需求解析",
+          "field": "outputs.literature_query",
+          "value": "nonempty"
+        },
+        {
+          "evidence_id": "ev-37e6e58bbc4c6a6687bfb7946c35342685228665f03fb26dc051e67fb05a2e8d",
+          "node_id": "node_1794213327708",
+          "node_name": "研究需求解析",
+          "field": "outputs.clarification_needed",
+          "value": false
+        },
+        {
+          "evidence_id": "ev-913645f36101ba66ae95df4c276ad79b8cc304acccd9ab3ad3e0fd7319096fd7",
+          "node_id": "node_1795156325217",
+          "node_name": "判断",
+          "field": "status",
+          "value": "succeeded"
+        },
+        {
+          "evidence_id": "ev-838212741db332b9536fcb4d4659f94293891e2c1176ea57dab4167c7d378cf6",
+          "node_id": "node_1795592328332",
+          "node_name": "文献知识提取",
+          "field": "status",
+          "value": "succeeded"
+        },
+        {
+          "evidence_id": "ev-4e3c0b15932320dcdf36fdf3b52b2555af4e9e728c901e9548b19775208783ed",
+          "node_id": "node_1795592328332",
+          "node_name": "文献知识提取",
+          "field": "inputs.literature_query",
+          "value": "nonempty"
+        },
+        {
+          "evidence_id": "ev-fbab97e447e074855576a7a9830fea45bc7f7b84e9b4fec2bd42e05a35d9bac9",
+          "node_id": "node_1795592328332",
+          "node_name": "文献知识提取",
+          "field": "outputs.literature_query",
+          "value": "missing"
+        },
+        {
+          "evidence_id": "ev-43304265fda350c4b712b7fb2b3e64c339d4b0deec571f002df602a6d58269b0",
+          "node_id": "node_1795592328332",
+          "node_name": "文献知识提取",
+          "field": "outputs.status",
+          "value": "no_evidence"
+        },
+        {
+          "evidence_id": "ev-c98c567fb9a6b9a589de176cf1d4fbe823776014d15d3afd6041828da2117b1c",
+          "node_id": "node_llm",
+          "node_name": "候选材料设计",
+          "field": "status",
+          "value": "succeeded"
+        },
+        {
+          "evidence_id": "ev-1fc9efc1e0623076f733dce3edb747e7c218660758861640c05055e11d1fbb39",
+          "node_id": "node_llm",
+          "node_name": "候选材料设计",
+          "field": "inputs.clarification_needed",
+          "value": false
+        },
+        {
+          "evidence_id": "ev-9c48a539f50784c1485235fd8f77977b82f10b988c76912bc07843a558835452",
+          "node_id": "node_outer_gate_scenario",
+          "node_name": "选择物理守门场景",
+          "field": "status",
+          "value": "succeeded"
+        },
+        {
+          "evidence_id": "ev-7d21172ef1267935bc8e754c1b2d95b7d748692d14d60091199ac70b1d760120",
+          "node_id": "node_1796394975740",
+          "node_name": "钛合金守门",
+          "field": "status",
+          "value": "succeeded"
+        },
+        {
+          "evidence_id": "ev-25a694ddde12dd8b065562fefec5bde7612d1656a976f3f868d57d92b7702dd5",
+          "node_id": "node_1796394975740",
+          "node_name": "钛合金守门",
+          "field": "inputs.clarification_needed",
+          "value": false
+        }
+      ]
+    }
+  ]
+}

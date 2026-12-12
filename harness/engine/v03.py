@@ -16,7 +16,8 @@ BASE = v02.BASELINE_SNAPSHOT
 SNAPSHOTS = snapshot.DIRECTORY
 SCORING = ("core/common.py", "core/evaluate.py", "core/reference_review.py", "semantic.py",
            "core/model_agent.py", "engine/v01.py", "core/regress.py", "engine/v03.py",
-           "core/acceptance.py", "core/holdout.py", "core/phase.py", "core/constraint_scope.py", "core/surrogate.py")
+           "core/acceptance.py", "core/holdout.py", "core/phase.py", "core/constraint_scope.py", "core/surrogate.py",
+           "core/zero_candidates.py")
 ARCHIVING = ("normalize_runtime_events.py", "generate_scientific_outcomes.py", "tool_results.py",
              "diagnose_runs.py")
 PUBLIC_FAILURES = {"capture_error", "missing_workflow_status", "missing_nodes"}
@@ -70,7 +71,7 @@ def replay_runs(source, dest, cases, version):
         shutil.copytree(run, dest / run.name)
 
 
-def collect(dest, cases, version, replay, engine):
+def collect(dest, cases, version, replay, engine, *, capture=None):
     dest.mkdir(parents=True, exist_ok=True)
     case_file = dest / "comparison-cases.jsonl"
     case_file.write_text("".join(json.dumps(row, ensure_ascii=False) + "\n" for row in cases.values()),
@@ -78,7 +79,7 @@ def collect(dest, cases, version, replay, engine):
     if replay:
         replay_runs(replay, dest, cases, version)
     else:
-        status = v01.capture(dest, case_file, None, version, harness_version=engine)
+        status = (capture or v01.capture)(dest, case_file, None, version, harness_version=engine)
         if status not in (0, 1):
             raise ValueError(f"Runtime 归档未完成，退出码 {status}。")
     runs, label = load_batch(dest, cases)
@@ -94,11 +95,11 @@ def save_batch(dest, cases, runs, version, replay, engine):
     return report
 
 
-def capture_holdout(directory, cases, version, repeats, replay_root, engine):
+def capture_holdout(directory, cases, version, repeats, replay_root, engine, *, capture=None):
     reports, paths = [], []
     for dest in holdout.trials(directory, repeats):
         replay = replay_root / dest.name if replay_root else None
-        runs = collect(dest, cases, version, replay, engine)
+        runs = collect(dest, cases, version, replay, engine, capture=capture)
         reports.append(save_batch(dest, cases, runs, version, replay, engine))
         paths.append(dest / v01.REPORT_NAME)
     holdout.run_ids(reports)
@@ -113,7 +114,8 @@ def start(args):
     if args.run_case and args.run_case not in provided:
         raise ValueError(f"用例不存在：{args.run_case}。")
     target = {args.run_case: provided[args.run_case]} if args.run_case else provided
-    cases = provided if args.replay else v02.freeze_suite(provided)
+    short = getattr(args, "online_short", False)
+    cases = provided if args.replay or short else v02.freeze_suite(provided)
     holdout_file = getattr(args, "holdout", None)
     holdout_replay = getattr(args, "holdout_replay", None)
     repeats = getattr(args, "holdout_repeats", None)
@@ -130,7 +132,8 @@ def start(args):
         independent = holdout.validate(frozen, cases)
         holdout_sha = holdout.digest(frozen)
     write_json(batch / BASE, config)
-    run_set = collect(batch, cases, version, args.replay, engine)
+    capture = getattr(args, "short_capture", None)
+    run_set = collect(batch, cases, version, args.replay, engine, capture=capture)
     report = save_batch(batch, cases, run_set, version, args.replay, engine)
     state = {
         "workflow_version": version, "target_cases": list(target), "replay": bool(args.replay),
@@ -140,9 +143,12 @@ def start(args):
         "baseline_report_sha256": sha256((batch / v01.REPORT_NAME).read_bytes()).hexdigest(),
         "deployment_note": args.deployment_note,
     }
+    if short:
+        state.update(mode="online_short", baseline_runtime_version=args.runtime_version)
     if holdout_file:
         repeats = repeats if repeats is not None else 2
-        paths, _ = capture_holdout(batch / "holdout-baseline", independent, version, repeats, holdout_replay, engine)
+        paths, _ = capture_holdout(batch / "holdout-baseline", independent, version, repeats, holdout_replay,
+                                   engine, capture=capture)
         if holdout.digest(frozen) != holdout_sha:
             raise ValueError("留出用例在采集基线期间发生变化。")
         state["holdout"] = {"suite_sha256": holdout_sha, "repeats": repeats,
@@ -302,6 +308,10 @@ def verify(args):
         "verification_report": str(output / filename), "decision": "needs_review",
         "stages": {}, "blockers": [], "deployment_note": args.deployment_note,
     }
+    if state.get("mode") == "online_short":
+        report.update(execution_mode="online_short",
+                      baseline_runtime_version=state["baseline_runtime_version"],
+                      candidate_runtime_version=args.runtime_version)
     try:
         if (state["evaluator_sha256"] != evaluator_lock() or state["suite_sha256"] != fingerprint(cases)
                 or state["baseline_report_sha256"] != sha256((batch / v01.REPORT_NAME).read_bytes()).hexdigest()
@@ -392,7 +402,7 @@ def verify_stages(state, baseline, cases, args, output, report, proposal):
         dest = output / name
         version = report["candidate_version"]
         engine = report["harness_version"]
-        runs = collect(dest, suite, version, args.replay, engine)
+        runs = collect(dest, suite, version, args.replay, engine, capture=getattr(args, "short_capture", None))
         after = save_batch(dest, suite, runs, version, args.replay, engine)["cases"]
         report["case_improvements"].update({key: regress.summarize(before[key], after[key]) for key in suite})
         if "acceptance_contract" in report:
@@ -417,7 +427,7 @@ def verify_holdout(batch, state, development, args, output, report, replay):
     cases, baseline_paths, baseline = holdout.load_locked(batch, state, development, v01.REPORT_NAME)
     version = report["baseline_version"] if args.rollback else report["candidate_version"]
     paths, current = capture_holdout(output / "holdout", cases, version, state["repeats"], replay,
-                                     report["harness_version"])
+                                     report["harness_version"], capture=getattr(args, "short_capture", None))
     result = holdout.compare(cases, baseline, current, blocked_by_evidence, rollback=args.rollback)
     result.update({
         "current_version": version, "baseline_reports": [str(path) for path in baseline_paths],

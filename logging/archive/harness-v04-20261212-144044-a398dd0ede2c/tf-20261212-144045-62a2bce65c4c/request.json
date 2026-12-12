@@ -1,0 +1,13 @@
+{
+  "project_name": "TiForge",
+  "log_schema_version": "v06",
+  "workflow_version": "v17",
+  "harness_version": "v04",
+  "case_id": "HOLD-AUTO-01",
+  "session_id": "e505222a-54dc-4cfc-abf7-c58a45365142",
+  "request_id": "d473941f-a827-446c-a70a-128b667f0558",
+  "requested_at": "2026-12-12T14:40:45.356343+08:00",
+  "inputs": {
+    "query": "为航空发动机压气机叶片初步设计 3 种钛合金，成分采用 wt.%。请给出设计理由和验证计划，性能阈值与热处理细节后续确定。本次 LLM 调用上限 3 次，CALPHAD 调用上限 0 次。"
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "harness_version": "v04",
+  "workflow_version": "v17",
+  "suite_sha256": "4b5bf9571b8c0062a4cb43bfcbd528c1e79973df1b69b83ee8ddf08359cd2fa9",
+  "cases": {
+    "MW-02": {
+      "status": "needs_review",
+      "findings": [
+        {
+          "code": "capture_error",
+          "node": null,
+          "detail": {
+            "kind": "request_error",
+            "exception_type": "ConnectionError"
+          },
+          "status": "needs_review"
+        }
+      ],
+      "evidence": {
+        "run_id": "tf-20261212-143545-1dd1e7fd4469",
+        "runtime_issues": [
+          {
+            "node_name": "工作流级异常",
+            "failure_type": "request_error",
+            "error_code": ""
+          }
+        ]
+      }
+    },
+    "HOLD-AUTO-01": {
+      "status": "needs_review",
+      "findings": [
+        {
+          "code": "capture_error",
+          "node": null,
+          "detail": {
+            "kind": "request_error",
+            "exception_type": "ConnectionError"
+          },
+          "status": "needs_review"
+        }
+      ],
+      "evidence": {
+        "run_id": "tf-20261212-143545-3b210483902d",
+        "runtime_issues": [
+          {
+            "node_name": "工作流级异常",
+            "failure_type": "request_error",
+            "error_code": ""
+          }
+        ]
+      }
+    }
+  },
+  "proposals": [],
+  "archive_directory": "D:\\工作\\华为ICT\\TiForge\\logging\\archive\\harness-v04-20261212-143544-2a2db6dc3998",
+  "case_definitions": {
+    "HOLD-AUTO-01": {
+      "case_id": "HOLD-AUTO-01",
+      "inputs": {
+        "query": "为航空发动机压气机叶片初步设计 3 种钛合金，成分采用 wt.%。请给出设计理由和验证计划，性能阈值与热处理细节后续确定。本次 LLM 调用上限 3 次，CALPHAD 调用上限 0 次。"
+      },
+      "expected": {
+        "route": "candidate_flow",
+        "path": "empty"
+      }
+    },
+    "MW-02": {
+      "case_id": "MW-02",
+      "inputs": {
+        "query": "为一般工业结构件设计两个钛合金候选，目标降低原料成本。只允许 Ti、Al、V、Fe，禁止 Ta、Nb；Ti 为基体；成分为 wt.%、总和 100%；无实测价格和性能时只作定性取舍并标记待验证。"
+      },
+      "expected": {
+        "route": "candidate_flow",
+        "path": "normal"
+      }
+    }
+  }
+}

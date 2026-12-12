@@ -138,7 +138,8 @@ def new_archive(root, *, harness_version="v01"):
     return archive
 
 
-def capture(archive, case_file, case_id, workflow_version, *, harness_version="v01"):
+def capture(archive, case_file, case_id, workflow_version, *, harness_version="v01", timeout=None,
+            capture_seconds=None):
     runner = Path(__file__).resolve().parents[2] / "logging" / "run_and_archive.py"
     command = [
         sys.executable, "-u", "-B", str(runner), "--cases", str(case_file),
@@ -148,7 +149,9 @@ def capture(archive, case_file, case_id, workflow_version, *, harness_version="v
         command.extend(["--case-id", case_id])
     if workflow_version is not None:
         command.extend(["--workflow-version", workflow_version])
-    return subprocess.run(command, stdout=sys.stderr).returncode
+    if capture_seconds is not None:
+        command.extend(["--capture-seconds", str(capture_seconds)])
+    return subprocess.run(command, stdout=sys.stderr, timeout=timeout).returncode
 
 
 def run(args, parser):

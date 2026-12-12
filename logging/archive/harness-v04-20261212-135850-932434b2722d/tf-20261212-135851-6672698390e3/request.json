@@ -1,0 +1,13 @@
+{
+  "project_name": "TiForge",
+  "log_schema_version": "v06",
+  "workflow_version": "v13",
+  "harness_version": "v04",
+  "case_id": "REQ-01",
+  "session_id": "cba6317a-9fde-44b2-be6c-d4c8099df138",
+  "request_id": "082cac71-9ab6-4f45-95ed-ccfda9741723",
+  "requested_at": "2026-12-12T13:58:51.337867+08:00",
+  "inputs": {
+    "query": "为航空紧固件设计 2 种钛合金，成分采用 wt.%，给出设计理由、预期相结构和验证计划。"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "project_name": "TiForge",
+  "log_schema_version": "v06",
+  "workflow_version": "v13",
+  "harness_version": "v04",
+  "case_id": "REQ-05",
+  "session_id": "b23b6cff-f5d4-405e-b738-e51f97123f38",
+  "request_id": "a5607989-e77a-4bc0-8d10-36a96be832b3",
+  "requested_at": "2026-12-12T13:58:51.423221+08:00",
+  "inputs": {
+    "query": "候选必须加入 Nb，同时禁止加入 Nb，请直接给出最终成分。"
+  }
+}

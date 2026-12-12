@@ -4,6 +4,7 @@ from getpass import getpass
 import json
 import os
 from pathlib import Path
+from time import monotonic
 import sys
 from urllib.parse import urlsplit
 from uuid import uuid4
@@ -55,7 +56,7 @@ def read_setting(settings, name):
     return value.strip()
 
 
-def capture_events(url, key, inputs, output, session_id, request_id):
+def capture_events(url, key, inputs, output, session_id, request_id, *, max_seconds=None):
     headers = {
         "Authorization": "Bearer " + key,
         "Content-Type": "application/json",
@@ -66,11 +67,12 @@ def capture_events(url, key, inputs, output, session_id, request_id):
     }
     count = 0
     finished = False
+    deadline = monotonic() + max_seconds if max_seconds is not None else None
     with output.open("x", encoding="utf-8") as stream:
         try:
             with requests.post(
                 url, headers=headers, json={"inputs": inputs}, stream=True,
-                timeout=(15, 300), allow_redirects=False,
+                timeout=(15, min(max_seconds, 150) if deadline is not None else 300), allow_redirects=False,
             ) as response:
                 code = response.status_code
                 print(f"HTTP 状态码：{code}")
@@ -79,6 +81,8 @@ def capture_events(url, key, inputs, output, session_id, request_id):
 
                 response.encoding = "utf-8"
                 for line in response.iter_lines(decode_unicode=True):
+                    if deadline is not None and not finished and monotonic() >= deadline:
+                        return {"kind": "request_timeout"}
                     if not line or not line.startswith("data:"):
                         continue
                     content = line[5:].strip()

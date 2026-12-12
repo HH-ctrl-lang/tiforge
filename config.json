@@ -1,7 +1,8 @@
 {
   "project_name": "TiForge",
   "harness_version": "v04",
-  "harness_v04_demo": true,
+  "harness_v04_mode": "online_short",
+  "harness_v04_short_baseline": "v17",
   "workflow_version": "v17",
   "log_schema_version": "v06"
 }

@@ -5,6 +5,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 
+from . import zero_candidates
 from .. import semantic
 from . import common, phase, reference_review, surrogate
 from .common import check_composition, load_run, node_fields, read_rows
@@ -38,6 +39,10 @@ def gate_node(names):
 
 
 def validate_expected(expected, case_id):
+    if expected.get("route") == zero_candidates.ROUTE:
+        if expected.get("path") not in ("empty", "normal"):
+            raise ValueError(f"{case_id} 必须声明 empty 或 normal 候选路径。")
+        return
     for field in ("gate_rejections", "phase_statuses", "proxy_statuses"):
         if field in expected and expected.get("route") != "design":
             raise ValueError(f"{case_id} 的 {field} 仅适用于设计用例。")
@@ -559,6 +564,17 @@ def evaluate_archive(run, manifest, expected, engine="v01", *, auto_judge=False)
         if not isinstance(workflow_status, str) or not workflow_status.strip():
             return _report("needs_review", "missing_workflow_status", ["缺少工作流最终状态。"], evidence)
         actual_status = "succeeded" if workflow_status == "success" else workflow_status
+        if expected["route"] == zero_candidates.ROUTE:
+            nodes = list(read_rows(run / "nodes.jsonl"))
+            if not nodes:
+                return _report("needs_review", "missing_nodes", ["归档没有节点记录。"], evidence)
+            status, code, detail = zero_candidates.evaluate(
+                nodes, actual_status, expected["path"], evidence, evidence.get("runtime_issues", []),
+            )
+            result = _report(status, code, [detail] if detail else [], evidence)
+            if code == zero_candidates.FINDING and result["findings"]:
+                result["findings"][0]["node"] = zero_candidates.LOOP
+            return result
         expected_status = expected.get("workflow_status", "succeeded") if failure_handling else "succeeded"
         requirements_only = expected["route"] == "requirements"
         component = (expected["route"] == "reference_review" and expected["scope"] == "literature") or (

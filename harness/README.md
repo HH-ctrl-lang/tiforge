@@ -2,9 +2,14 @@
 
 ## Harness v04 两步外环
 
-设置 `config.json` 中的 `harness_v04_demo: true` 后，直接运行 `python -m harness v04 run` 和 `python -m harness v04 verify` 会使用离线演示夹具。基线 DSL 为 v13，默认读取需求路由四条用例，构造 REQ-01 误澄清和三条冲突回归的测试轨迹。CLI 和归档均标明演示来源，结果只用于展示外环。演示归档在 `logging/archive/v04-rehearsal/`。
+默认精简线上模式由 `config.json` 的 `harness_v04_mode: "online_short"` 启用，
+基线为 v17。第一步前把本地 Runtime 地址中的 `version` 设为基线快照记录的 1796792573847。
+精简套件为 `cases/online-short-v17.jsonl`，只跑 HOLD-AUTO-01（零候选错误）和 MW-02（正常流程回归）。
+基线与候选均按目标、回归顺序采集，避免同时请求共用的守门节点。单次用例采集预算为六分钟，每个命令的线上采集上限为九分钟。
+达到采集上限会保留已有日志。该精简套件未配置独立留出题，验收结论限于这两条用例。
+只有第一步返回 `pending_import` 才需要发布候选。候选发布后，把本地 Runtime 地址的 `version` 更新为该候选的数字版本 ID，再运行第二步。
 
-正式线上运行选用 `python -m harness v04 run --online` 和 `python -m harness v04 verify --online`，或把 `harness_v04_demo` 设为 `false` 后使用下面两条命令。
+要运行原有扩展线上套件，分别执行 `python -m harness v04 run --online` 和 `python -m harness v04 verify --online`。
 
 从仓库根目录执行。配置 [Runtime 地址和凭据](../logging/README.md)，确认当前调用的是基线，再运行：
 

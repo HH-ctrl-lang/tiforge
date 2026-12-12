@@ -1,0 +1,172 @@
+{
+  "stage": "pending_import",
+  "baseline_batch": "harness-v04-20261212-144044-a398dd0ede2c",
+  "diff": {
+    "baseline": {
+      "version": "v17",
+      "definition_sha256": "857441934b316a6d76851dbf81d839ed73059cc183516803aaac3d5945444eb4",
+      "source": {
+        "dsl_schema": "V2.0",
+        "file": "workflow_TiForge_候选设计与筛选_20261209130425.jsonl",
+        "platform_metadata": {
+          "deploy_wf_version": 1796792334551,
+          "last_version_id": "1796792573847",
+          "published_at": 1796792574026,
+          "status": "published",
+          "updated_at": 1796792334551
+        },
+        "sha256": "8a85495da64a54e7b1770f872a9a40dcea4b2debd4208155664aa0dd914987d1"
+      }
+    },
+    "candidate": {
+      "version": "v17-7c4092da",
+      "definition_sha256": "03f8a71bb3bb2927edd10540e547fb883395d31b60ec42f339f75417d2edc955",
+      "source": {
+        "file": "workflow-v17-7c4092da.jsonl",
+        "sha256": "4f208c3eec91b6deb6c08a2124bfed5fb14e502e7611a0463577ac2b70052786",
+        "dsl_schema": "V2.0",
+        "platform_metadata": {
+          "status": "published",
+          "last_version_id": "1796792573847",
+          "deploy_wf_version": 1796792334551,
+          "published_at": 1796792574026,
+          "updated_at": 1796792334551
+        }
+      }
+    },
+    "node_changes": {
+      "node_1795157280936": {
+        "change": "modified",
+        "name": "整理输出结果",
+        "prompts": {},
+        "inputs": {
+          "missing_information": {
+            "before": null,
+            "after": {
+              "name": "missing_information",
+              "type": "array",
+              "description": "当前研究需求中缺少的关键信息，例如目标性能指标、允许使用的合金元素、成分单位、实验条件及材料性能数据。",
+              "required": false,
+              "source": "user",
+              "schema": {
+                "name": "",
+                "type": "string"
+              },
+              "reflection": false,
+              "value": {
+                "type": "ref",
+                "content": {
+                  "ref_node_id": "node_llm",
+                  "ref_var_name": "missing_information",
+                  "source": "user"
+                },
+                "hint": ""
+              }
+            }
+          },
+          "empty_candidates": {
+            "before": null,
+            "after": {
+              "name": "empty_candidates",
+              "type": "boolean",
+              "description": "守门输出是否为空",
+              "required": false,
+              "source": "user",
+              "reflection": false,
+              "value": {
+                "type": "ref",
+                "content": {
+                  "ref_node_id": "node_outer_empty_candidates",
+                  "ref_var_name": "empty_candidates",
+                  "source": "user"
+                },
+                "hint": ""
+              }
+            }
+          }
+        },
+        "other_diff": [
+          "--- baseline/node",
+          "+++ candidate/node",
+          "@@ -1,6 +1,6 @@",
+          " {",
+          "   \"configs\": {",
+          "-    \"code\": \"def main(args: dict) -> dict:\\n    candidates = args.get(\\\"candidate_list\\\") or []\\n    clarification = (args.get(\\\"reply_text\\\") or \\\"\\\").strip()\\n    if not candidates and clarification:\\n        return {\\\"reply\\\": clarification}\\n\\n    decisions = {\\n        row[\\\"candidate_id\\\"]: row\\n        for row in (args.get(\\\"candidate_decisions\\\") or [])\\n    }\\n    reviews = {\\n        row[\\\"candidate_id\\\"]: row\\n        for row in (args.get(\\\"candidate_reviews\\\") or [])\\n    }\\n    labels = {\\\"pass\\\": \\\"通过\\\", \\\"reject\\\": \\\"拒绝\\\", \\\"needs_review\\\": \\\"待复核\\\"}\\n\\n    checks_by_candidate = {}\\n    for check in args.get(\\\"physical_checks\\\") or []:\\n        if check[\\\"rule_id\\\"] in (\\\"DATA_COVERAGE\\\", \\\"NOVELTY\\\"):\\n            checks_by_candidate.setdefault(check[\\\"candidate_id\\\"], []).append(check)\\n\\n    sections = [(args.get(\\\"validation_summary\\\") or \\\"\\\").strip()]\\n    for candidate in candidates:\\n        candidate_id = candidate[\\\"candidate_id\\\"]\\n        decision = decisions.get(candidate_id, {})\\n        review = reviews.get(candidate_id, {})\\n        state = labels.get(decision.get(\\\"status\\\"), \\\"判定缺失，待复核\\\")\\n        lines = [\\n            f\\\"{candidate_id}｜物理守门：{state}\\\",\\n            f\\\"配方（wt.%）：{candidate['composition_wt_pct']}\\\",\\n        ]\\n\\n        if decision.get(\\\"status\\\") != \\\"pass\\\" and decision.get(\\\"reason\\\"):\\n            lines.append(f\\\"守门原因：{decision['reason']}\\\")\\n\\n        for check in checks_by_candidate.get(candidate_id, []):\\n            if check.get(\\\"status\\\") != \\\"pass\\\" and check.get(\\\"reason\\\"):\\n                label = \\\"数据覆盖\\\" if check[\\\"rule_id\\\"] == \\\"DATA_COVERAGE\\\" else \\\"新颖性\\\"\\n                lines.append(f\\\"{label}：{check['reason']}\\\")\\n\\n        for claim in review.get(\\\"unsupported_claims\\\") or []:\\n            lines.append(f\\\"证据问题：{claim}\\\")\\n\\n        if review.get(\\\"review_conclusion\\\"):\\n            lines.append(f\\\"审查结论：{review['review_conclusion']}\\\")\\n\\n        sections.append(\\\"\\\\n\\\".join(lines))\\n\\n    review_summary = (args.get(\\\"review_summary\\\") or \\\"\\\").strip()\\n    if review_summary:\\n        sections.append(\\\"审查说明：\\\" + review_summary)\\n\\n    plan_summary = (args.get(\\\"plan_summary\\\") or \\\"\\\").strip()\\n    if candidates and plan_summary:\\n        sections.append(\\\"验证计划：\\\" + plan_summary)\\n\\n    return {\\\"reply\\\": \\\"\\\\n\\\\n\\\".join(section for section in sections if section)\\n            or \\\"本次没有可展示的候选结果。\\\"}\",",
+          "+    \"code\": \"def main(args: dict) -> dict:\\n    candidates = args.get(\\\"candidate_list\\\") or []\\n    clarification = (args.get(\\\"reply_text\\\") or \\\"\\\").strip()\\n    if not candidates and clarification:\\n        return {\\\"reply\\\": clarification}\\n\\n    if args.get(\\\"empty_candidates\\\") is True:\\n        lines = ['缺项说明：本轮没有可进入计算的候选。']\\n        missing = args.get(\\\"missing_information\\\") or []\\n        lines.extend(item.strip() for item in missing if isinstance(item, str) and item.strip())\\n        if len(lines) == 1:\\n            lines.append(\\\"请确认允许元素或提供已有配方，再重新运行。\\\")\\n        return {\\\"reply\\\": \\\"\\\\n\\\".join(lines)}\\n\\n    decisions = {\\n        row[\\\"candidate_id\\\"]: row\\n        for row in (args.get(\\\"candidate_decisions\\\") or [])\\n    }\\n    reviews = {\\n        row[\\\"candidate_id\\\"]: row\\n        for row in (args.get(\\\"candidate_reviews\\\") or [])\\n    }\\n    labels = {\\\"pass\\\": \\\"通过\\\", \\\"reject\\\": \\\"拒绝\\\", \\\"needs_review\\\": \\\"待复核\\\"}\\n\\n    checks_by_candidate = {}\\n    for check in args.get(\\\"physical_checks\\\") or []:\\n        if check[\\\"rule_id\\\"] in (\\\"DATA_COVERAGE\\\", \\\"NOVELTY\\\"):\\n            checks_by_candidate.setdefault(check[\\\"candidate_id\\\"], []).append(check)\\n\\n    sections = [(args.get(\\\"validation_summary\\\") or \\\"\\\").strip()]\\n    for candidate in candidates:\\n        candidate_id = candidate[\\\"candidate_id\\\"]\\n        decision = decisions.get(candidate_id, {})\\n        review = reviews.get(candidate_id, {})\\n        state = labels.get(decision.get(\\\"status\\\"), \\\"判定缺失，待复核\\\")\\n        lines = [\\n            f\\\"{candidate_id}｜物理守门：{state}\\\",\\n            f\\\"配方（wt.%）：{candidate['composition_wt_pct']}\\\",\\n        ]\\n\\n        if decision.get(\\\"status\\\") != \\\"pass\\\" and decision.get(\\\"reason\\\"):\\n            lines.append(f\\\"守门原因：{decision['reason']}\\\")\\n\\n        for check in checks_by_candidate.get(candidate_id, []):\\n            if check.get(\\\"status\\\") != \\\"pass\\\" and check.get(\\\"reason\\\"):\\n                label = \\\"数据覆盖\\\" if check[\\\"rule_id\\\"] == \\\"DATA_COVERAGE\\\" else \\\"新颖性\\\"\\n                lines.append(f\\\"{label}：{check['reason']}\\\")\\n\\n        for claim in review.get(\\\"unsupported_claims\\\") or []:\\n            lines.append(f\\\"证据问题：{claim}\\\")\\n\\n        if review.get(\\\"review_conclusion\\\"):\\n            lines.append(f\\\"审查结论：{review['review_conclusion']}\\\")\\n\\n        sections.append(\\\"\\\\n\\\".join(lines))\\n\\n    review_summary = (args.get(\\\"review_summary\\\") or \\\"\\\").strip()\\n    if review_summary:\\n        sections.append(\\\"审查说明：\\\" + review_summary)\\n\\n    plan_summary = (args.get(\\\"plan_summary\\\") or \\\"\\\").strip()\\n    if candidates and plan_summary:\\n        sections.append(\\\"验证计划：\\\" + plan_summary)\\n\\n    return {\\\"reply\\\": \\\"\\\\n\\\\n\\\".join(section for section in sections if section)\\n            or \\\"本次没有可展示的候选结果。\\\"}\",",
+          "     \"exec_env\": \"local\",",
+          "     \"isDefaultName\": false",
+          "   },"
+        ]
+      },
+      "node_outer_candidate_branch": {
+        "change": "added",
+        "name": "按候选数量分流"
+      },
+      "node_outer_empty_candidates": {
+        "change": "added",
+        "name": "检查候选是否为空"
+      }
+    },
+    "workflow_changes": {
+      "edges": [
+        "--- baseline/edges",
+        "+++ candidate/edges",
+        "@@ -6,10 +6,22 @@",
+        "     \"target\": \"node_1795592328332\"",
+        "   },",
+        "   {",
+        "+    \"branch\": \"default\",",
+        "+    \"exception_branch\": false,",
+        "+    \"source\": \"node_outer_candidate_branch\",",
+        "+    \"target\": \"node_1796545339916\"",
+        "+  },",
+        "+  {",
+        "     \"branch\": \"if\",",
+        "     \"exception_branch\": false,",
+        "     \"source\": \"node_1795156325217\",",
+        "     \"target\": \"node_1795157120473\"",
+        "+  },",
+        "+  {",
+        "+    \"branch\": \"if\",",
+        "+    \"exception_branch\": false,",
+        "+    \"source\": \"node_outer_candidate_branch\",",
+        "+    \"target\": \"node_1795157280936\"",
+        "   },",
+        "   {",
+        "     \"exception_branch\": false,",
+        "@@ -44,7 +56,7 @@",
+        "   {",
+        "     \"exception_branch\": false,",
+        "     \"source\": \"node_1796394975740\",",
+        "-    \"target\": \"node_1796545339916\"",
+        "+    \"target\": \"node_outer_empty_candidates\"",
+        "   },",
+        "   {",
+        "     \"exception_branch\": false,",
+        "@@ -78,6 +90,11 @@",
+        "   },",
+        "   {",
+        "     \"exception_branch\": false,",
+        "+    \"source\": \"node_outer_empty_candidates\",",
+        "+    \"target\": \"node_outer_candidate_branch\"",
+        "+  },",
+        "+  {",
+        "+    \"exception_branch\": false,",
+        "     \"source\": \"node_outer_gate_scenario\",",
+        "     \"target\": \"node_1796394975740\"",
+        "   },"
+      ]
+    }
+  },
+  "changes": [
+    {
+      "finding": "zero_candidate_loop",
+      "nodes": [
+        "检查候选是否为空",
+        "按候选数量分流",
+        "整理输出结果"
+      ],
+      "change": "守门输出为空时直接返回缺项说明，正常候选沿用原计算循环。"
+    }
+  ]
+}

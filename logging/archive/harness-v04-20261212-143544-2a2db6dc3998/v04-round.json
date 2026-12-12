@@ -1,0 +1,35 @@
+{
+  "workflow_version": "v17",
+  "target_cases": [
+    "HOLD-AUTO-01"
+  ],
+  "replay": false,
+  "baseline_replay_source": null,
+  "configuration_source": "D:\\工作\\华为ICT\\TiForge\\harness\\snapshots\\exports\\v17\\workflow_TiForge_候选设计与筛选_20261209130425.jsonl",
+  "configuration_sha256": "857441934b316a6d76851dbf81d839ed73059cc183516803aaac3d5945444eb4",
+  "suite_sha256": "4b5bf9571b8c0062a4cb43bfcbd528c1e79973df1b69b83ee8ddf08359cd2fa9",
+  "evaluator_sha256": {
+    "core/common.py": "b5b52f23632ae47678f16aecfe9bc4411b1d42edc34961410fdf98d096ea11f3",
+    "core/evaluate.py": "5c2e22698a86e5d7b819b51b20cefc4830c2c4cab9377b6d9080f97d68e97129",
+    "core/reference_review.py": "a4b09c9874e52642dfb3f1d87984fbb1e32df39f1e61e6f9e6dec31a36d500d1",
+    "semantic.py": "1b21cf4c1492c1e1566e12f2ab826d553ac413c11d6dab040cd2b8e57a44ba58",
+    "core/model_agent.py": "3d254ea911771bcad74cebecc7308339557954ac995a07a84d2fc5319f20066a",
+    "engine/v01.py": "bacd11bada45ad99da2725b3d2b0f8cac40103aa9a099b13789d653bc0008448",
+    "core/regress.py": "396eab0673026bca361b5cb1d6ab5dbc4b7c1dc49a21c566067b9b13357d3566",
+    "engine/v03.py": "5585482227430e9a2ddac90aff5f08a439844b29080e8b68fc090ebd146e8acd",
+    "core/acceptance.py": "3e3dbc0dcfb51cc73dbc827fba2fd8836e4d8edad592bdede8f46a069f064088",
+    "core/holdout.py": "c4d3fa31a64bf7f299bb0e4a8bf4469b1511b4475d1b80190fb77b118cce209c",
+    "core/phase.py": "adaacac9ae52318bbc258377804a9cee8e3db6a89a9c43654af7755f48c2704c",
+    "core/constraint_scope.py": "d1a17fabc96d6ee834787e894c8b90ded856629030de371595ad9a63d2f21d03",
+    "core/surrogate.py": "020d31b4d26110cba94873ddb993d2b1d03a05ce259a130471c47153b3f5ccf4",
+    "core/zero_candidates.py": "30cf29d73c5431a28d87832d90a9f83b28044a83166b7941cb267baa6e5c1835",
+    "logging/scripts/normalize_runtime_events.py": "6e12c2b44127553d8c1e61f7d42b3c4784d7d63396dde9bcc173de75d7771f75",
+    "logging/scripts/generate_scientific_outcomes.py": "638ad38952c84cee0d55db26266fd1c3b9cff480ff2d90bcef5f69c016e4a106",
+    "logging/scripts/tool_results.py": "8211407407e107efebae3f9df89c64bbb04a971dbca320ade96e166ee0166165",
+    "logging/scripts/diagnose_runs.py": "5f4e84d4a7006666356ac35257f16381e58e66874bd768ca8ff71e4fb82fe1a3"
+  },
+  "baseline_report_sha256": "05542efc675143a903a1a0cb5cff6b8e95da4e7ae2d63333c7379a654f7fab7c",
+  "deployment_note": "已交互确认智果部署 v17 及本地 Runtime 地址。",
+  "mode": "online_short",
+  "baseline_runtime_version": "1796792573847"
+}

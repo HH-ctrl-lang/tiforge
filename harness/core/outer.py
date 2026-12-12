@@ -5,7 +5,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 
-from . import candidate, constraint_scope, planning_candidate
+from . import candidate, constraint_scope, planning_candidate, zero_candidates
 from .common import load_batch, node_fields, read_object, read_rows, write_json
 from .evaluate import load_cases
 from .evidence import ARCHIVE, SCHEMA, export_run
@@ -139,7 +139,8 @@ def export_batch(batch, case_file=None, snapshots=DIRECTORY, *, candidate_versio
          and (locate_query_failure(run) or {}).get("root") == "empty_generated_query"),
         None,
     )
-    if planning or (query_run and allow_model):
+    empty_loop = any(row["code"] == zero_candidates.FINDING and row["status"] == "fail" for row in failures)
+    if empty_loop or planning or (query_run and allow_model):
         try:
             args = argparse.Namespace(
                 directory=snapshots, batch=batch, baseline=version, evidence=evidence_path,
@@ -160,13 +161,16 @@ def export_batch(batch, case_file=None, snapshots=DIRECTORY, *, candidate_versio
             else:
                 if (snapshots / f"{candidate_version}.json").exists():
                     raise ValueError(f"候选版本 {candidate_version} 已登记，请选择另一个版本名。")
-                if planning:
+                if empty_loop:
+                    generated = zero_candidates.generate(args)
+                elif planning:
                     generated = planning_candidate.generate(args, planning)
                 else:
                     args.case, args.run_id = query_run, runs[query_run][0].name
                     generated = candidate.generate(args)
             package.update(generated)
-            package.setdefault("covered_findings", sorted(planning or {"literature_lookup"}))
+            covered = {zero_candidates.FINDING} if empty_loop else planning or {"literature_lookup"}
+            package.setdefault("covered_findings", sorted(covered))
         except (KeyError, OSError, TypeError, ValueError) as exc:
             package["generation_error"] = str(exc)
     elif query_run:

@@ -1,0 +1,8 @@
+{
+  "case_id": "REQ-10",
+  "workflow_version": "v13",
+  "source": "demo_fixture",
+  "inputs": {
+    "query": "请设计0种钛合金，并至少返回2个候选。"
+  }
+}

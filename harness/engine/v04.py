@@ -6,7 +6,7 @@ from pathlib import Path
 from shutil import copyfile
 from tempfile import TemporaryDirectory
 
-from . import v01, v02, v03, v04_demo
+from . import v01, v02, v03, v04_short
 from ..core import holdout, holdout_agent, snapshot
 from ..core.common import read_object, write_json
 from ..core.evaluate import load_cases
@@ -54,9 +54,10 @@ def prepare(args):
             raise ValueError("候选版本名必须与基线不同。")
     v02.baseline_config(args.workflow_version, v03.SNAPSHOTS)
     args.deployment_note = deployment_note(args.deployment_note, args.workflow_version, args.replay)
-    source = "demo_fixture" if getattr(args, "demo", False) else "replay_file" if args.replay else "provided_file"
-    metadata = {"source": source}
-    if args.holdout is None:
+    if getattr(args, "online_short", False):
+        args.short_capture = v04_short.capture_with_deadline()
+    metadata = {"source": "replay_file" if args.replay else "provided_file"}
+    if args.holdout is None and not getattr(args, "online_short", False):
         development = load_cases(args.cases, default_semantic=True)
         if args.run_case not in development:
             raise ValueError(f"用例不存在：{args.run_case}。")
@@ -69,14 +70,15 @@ def prepare(args):
         baseline = v03.start(args)
     args.batch = Path(baseline["archive_directory"])
     suite_path = args.batch / holdout.SUITE
-    write_json(args.batch / holdout_agent.SOURCE, metadata | {"suite_sha256": holdout.digest(suite_path)})
+    if suite_path.is_file():
+        write_json(args.batch / holdout_agent.SOURCE, metadata | {"suite_sha256": holdout.digest(suite_path)})
     result = v03.propose(args)
     return result | {
         "harness_version": VERSION,
         "baseline_status": baseline["status"],
         "baseline_report": str(args.batch / v01.REPORT_NAME),
-        "holdout_cases": str(suite_path),
-        "holdout_source": str(args.batch / holdout_agent.SOURCE),
+        "holdout_cases": str(suite_path) if suite_path.is_file() else None,
+        "holdout_source": str(args.batch / holdout_agent.SOURCE) if suite_path.is_file() else None,
         "target_case": args.run_case,
     }
 
@@ -91,8 +93,17 @@ def verify(args):
     if proposal["status"] != "pending_import":
         raise ValueError(f"批次 {args.batch.name} 暂无待验收候选，请先查看 {path}。")
     label = state["workflow_version"] if args.rollback else proposal["candidate"]
+    if state.get("mode") == "online_short" and not args.replay:
+        args.runtime_version = v04_short.runtime_version()
+        if not args.runtime_version or args.runtime_version == state["baseline_runtime_version"]:
+            raise ValueError("请把 Runtime 的 version 参数切换到已发布候选的数字版本 ID。")
     args.deployment_note = deployment_note(args.deployment_note, label, args.replay)
+    if state.get("mode") == "online_short":
+        args.short_capture = v04_short.capture_with_deadline()
     result = v03.verify(args)
+    if state.get("mode") == "online_short" and not state.get("holdout"):
+        result["stages"].setdefault("holdout", {"status": "not_configured"})
+        write_json(Path(result["verification_report"]), result)
     suite = args.batch / holdout.SUITE
     holdout_state = state.get("holdout")
     if holdout_state and suite.is_file():
@@ -118,31 +129,29 @@ def dispatch(args):
     if any(value is not None and value is not False for value in values):
         return action(args)
     config = read_object(v03.ARCHIVE.parents[1] / "config.json")
-    if config.get("harness_v04_demo") is not True:
+    if config.get("harness_v04_mode") != "online_short":
         return action(args)
 
-    print("Harness v04 离线演示：使用构造的测试轨迹，不调用智果。", file=sys.stderr)
-    args.demo = True
-    with TemporaryDirectory(prefix="tiforge-v04-demo-") as temporary:
-        fixtures = Path(temporary)
-        if args.step == "run":
-            args.cases = CASES
-            args.workflow_version = v04_demo.BASELINE
-            args.holdout = v04_demo.prepare_fixtures(fixtures, CASES, args.workflow_version, "baseline")
-        else:
-            args.batch = v03.round_path(None, engine=VERSION, replay=True)
-            marker = read_object(args.batch / holdout_agent.SOURCE)
-            if marker.get("source") != "demo_fixture":
-                raise ValueError("最近的离线批次不是演示批次，请先运行 python -m harness v04 run。")
-            proposal = read_object(args.batch / "outer-proposal.json")
-            v04_demo.prepare_fixtures(fixtures, args.batch / "comparison-cases.jsonl",
-                                     proposal["candidate"], "candidate", args.batch / holdout.SUITE)
-        args.replay = fixtures / "development"
-        args.holdout_replay = fixtures / "holdout"
-        result = action(args) | {"execution_mode": "offline_demo_fixture"}
-        if args.step == "verify":
-            write_json(Path(result["verification_report"]), result)
-        return result
+    print("Harness v04 精简线上模式：实际调用智果 Runtime。", file=sys.stderr)
+    if args.step == "run":
+        args.online_short = True
+        args.cases = v04_short.DEVELOPMENT
+        args.run_case = v04_short.TARGET
+        args.workflow_version = snapshot.version_name(config["harness_v04_short_baseline"])
+        baseline, _ = v02.baseline_config(args.workflow_version, v03.SNAPSHOTS)
+        expected_version = str(baseline["source"]["platform_metadata"].get("last_version_id", ""))
+        args.runtime_version = v04_short.runtime_version()
+        if not expected_version or args.runtime_version != expected_version:
+            raise ValueError(
+                f"请将基线 Runtime 的 version 参数设为 {expected_version or '已发布基线的数字版本 ID'}"
+                f"（本轮基线 {args.workflow_version}）。"
+            )
+        return prepare(args) | {"execution_mode": "online_short", "baseline_runtime_version": expected_version}
+
+    args.batch = v03.round_path(None, engine=VERSION)
+    if read_object(args.batch / f"{VERSION}-round.json").get("mode") != "online_short":
+        raise ValueError("最近的线上批次不是精简批次，请先运行 python -m harness v04 run。")
+    return verify(args)
 
 
 def configure(parser):
@@ -157,7 +166,7 @@ def configure(parser):
     first.add_argument("--deployment-note", help="已确认部署的记录，省略时交互确认")
     first.add_argument("--replay", type=Path, help="离线开发基线归档")
     first.add_argument("--holdout-replay", type=Path, help="离线留出基线的复跑归档父目录")
-    first.add_argument("--online", action="store_true", help="使用已发布 Runtime，跳过离线演示默认配置")
+    first.add_argument("--online", action="store_true", help="使用已发布 Runtime，使用完整线上套件")
     first.set_defaults(run=v03.cli, action=dispatch, harness_version=VERSION)
 
     second = steps.add_parser("verify", help="候选部署后分级验收，或验证批准与回退")
@@ -170,5 +179,5 @@ def configure(parser):
     choice = second.add_mutually_exclusive_group()
     choice.add_argument("--approve", action="store_true", help="复验通过后登记接受版本")
     choice.add_argument("--rollback", action="store_true", help="恢复基线部署后复跑并登记回退")
-    second.add_argument("--online", action="store_true", help="验收已发布 Runtime，跳过离线演示默认配置")
+    second.add_argument("--online", action="store_true", help="验收已发布 Runtime，使用完整线上套件")
     second.set_defaults(run=v03.cli, action=dispatch, harness_version=VERSION)

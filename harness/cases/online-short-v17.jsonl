@@ -1,0 +1,2 @@
+{"case_id": "HOLD-AUTO-01", "inputs": {"query": "为航空发动机压气机叶片初步设计 3 种钛合金，成分采用 wt.%。请给出设计理由和验证计划，性能阈值与热处理细节后续确定。本次 LLM 调用上限 3 次，CALPHAD 调用上限 0 次。"}, "expected": {"route": "candidate_flow", "path": "empty"}}
+{"case_id": "MW-02", "inputs": {"query": "为一般工业结构件设计两个钛合金候选，目标降低原料成本。只允许 Ti、Al、V、Fe，禁止 Ta、Nb；Ti 为基体；成分为 wt.%、总和 100%；无实测价格和性能时只作定性取舍并标记待验证。"}, "expected": {"route": "candidate_flow", "path": "normal"}}

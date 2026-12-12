@@ -1,0 +1,21 @@
+{
+  "status": "needs_review",
+  "workflow_version": "v17",
+  "archive_directory": "D:\\工作\\华为ICT\\TiForge\\logging\\archive\\harness-v04-20261212-143544-2a2db6dc3998",
+  "evidence": "D:\\工作\\华为ICT\\TiForge\\logging\\archive\\harness-v04-20261212-143544-2a2db6dc3998\\evidence.json",
+  "proposals": [],
+  "findings": [
+    {
+      "case_id": "HOLD-AUTO-01",
+      "run_id": "tf-20261212-143545-3b210483902d",
+      "code": "capture_error",
+      "node": null,
+      "detail": {
+        "kind": "request_error",
+        "exception_type": "ConnectionError"
+      },
+      "status": "needs_review"
+    }
+  ],
+  "generation_error": "本次问题没有匹配的自动 DSL 修改规则，请查看 findings。"
+}

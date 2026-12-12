@@ -1,0 +1,23 @@
+{
+  "status": "pending_import",
+  "workflow_version": "v17",
+  "archive_directory": "D:\\工作\\华为ICT\\TiForge\\logging\\archive\\harness-v04-20261212-144044-a398dd0ede2c",
+  "evidence": "D:\\工作\\华为ICT\\TiForge\\logging\\archive\\harness-v04-20261212-144044-a398dd0ede2c\\evidence.json",
+  "proposals": [],
+  "findings": [
+    {
+      "case_id": "HOLD-AUTO-01",
+      "run_id": "tf-20261212-144045-62a2bce65c4c",
+      "code": "zero_candidate_loop",
+      "node": "循环",
+      "detail": "候选列表和守门输出均为空，循环返回 101862。",
+      "status": "fail"
+    }
+  ],
+  "candidate": "v17-7c4092da",
+  "dsl": "D:\\工作\\华为ICT\\TiForge\\harness\\snapshots\\candidates\\v17-7c4092da\\workflow-v17-7c4092da.jsonl",
+  "review": "D:\\工作\\华为ICT\\TiForge\\harness\\snapshots\\candidates\\v17-7c4092da\\review.json",
+  "covered_findings": [
+    "zero_candidate_loop"
+  ]
+}

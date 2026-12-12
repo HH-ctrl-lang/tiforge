@@ -41,7 +41,7 @@ def load_cases(path):
     return cases
 
 
-def execute_case(url, key, archive_dir, config, case_id, inputs):
+def execute_case(url, key, archive_dir, config, case_id, inputs, *, max_seconds=None):
     run_dir = create_run_dir(archive_dir)
     metadata = {
         **config,
@@ -54,7 +54,7 @@ def execute_case(url, key, archive_dir, config, case_id, inputs):
     print(f"开始运行 {case_id}，Run ID：{run_dir.name}")
     capture_error = capture_events(
         url, key, inputs, run_dir / "raw_events.jsonl",
-        metadata["session_id"], metadata["request_id"],
+        metadata["session_id"], metadata["request_id"], max_seconds=max_seconds,
     )
     manifest = archive_run(run_dir, {**metadata, "input_file": "request.json"}, capture_error)
 
@@ -79,7 +79,10 @@ def main():
     parser.add_argument("--workflow-version", help="覆盖项目根目录 config.json 中的工作流版本")
     parser.add_argument("--harness-version", help="覆盖项目根目录 config.json 中的 Harness 版本")
     parser.add_argument("--archive-dir", type=Path, default=BASE_DIR / "archive")
+    parser.add_argument("--capture-seconds", type=int, help="每条用例的运行采集预算（秒）")
     args = parser.parse_args()
+    if args.capture_seconds is not None and args.capture_seconds <= 0:
+        parser.error("--capture-seconds 必须为正数")
     try:
         config = json.loads(PROJECT_CONFIG.read_text(encoding="utf-8-sig"))
         if not isinstance(config, dict):
@@ -115,7 +118,8 @@ def main():
 
     all_passed = True
     for case_id, inputs in cases:
-        passed, capture_error = execute_case(url, key, args.archive_dir, config, case_id, inputs)
+        passed, capture_error = execute_case(url, key, args.archive_dir, config, case_id, inputs,
+                                             max_seconds=args.capture_seconds)
         all_passed = all_passed and passed
         if capture_error and capture_error["kind"] == "interrupted":
             return 130
